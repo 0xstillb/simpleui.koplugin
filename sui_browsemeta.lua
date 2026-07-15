@@ -71,9 +71,11 @@ local function _decVal(v) return v:gsub(PATH_SEP_ESC, "/") end
 local SYM_AUTHOR = "\u{F2C0}"
 local SYM_SERIES = "\u{ECD7}"
 local SYM_TAGS   = "\u{F02B}"
+local SYM_ALL    = "\u{F02D}"
 local NULL_MARKER = "\u{2205}"
 
 local DIMS = {
+    all_books = { symbol = SYM_ALL, db_column = nil, label = _("Books"), multi_value = false },
     author = { symbol = SYM_AUTHOR, db_column = "authors",  label = _("Authors"), multi_value = true  },
     series = { symbol = SYM_SERIES, db_column = "series",   label = _("Series"),  multi_value = false },
     tags   = { symbol = SYM_TAGS,   db_column = "keywords", label = _("Tags"),    multi_value = true  },
@@ -82,7 +84,7 @@ local DIMS = {
 local SYM_TO_DIM = {}
 for k, v in pairs(DIMS) do SYM_TO_DIM[v.symbol] = k end
 
-local DIMS_ORDER = { "author", "series", "tags" }
+local DIMS_ORDER = { "all_books", "author", "series", "tags" }
 
 -- ---------------------------------------------------------------------------
 -- Module state
@@ -177,6 +179,8 @@ local function _parseVirtualPath(path)
     local level
     if nparts == 0 then
         level = "root"
+    elseif nparts == 1 and dim_key == "all_books" then
+        level = "all_books"
     elseif nparts == 1 and dim_key then
         level = "dim_list"
     else
@@ -552,7 +556,13 @@ end
 -- Comparator is a strict weak order — series equality test is explicit.
 local function _sortFiles(files, dim_key)
     local is_author = (dim_key == "author")
+    local is_all_books = (dim_key == "all_books")
     table.sort(files, function(a, b)
+        if is_all_books then
+            local at, bt = a.title or a[2], b.title or b[2]
+            if at ~= bt then return _strcollSafe(at, bt) end
+            return _strcollSafe(a[2], b[2])
+        end
         if is_author then
             -- In author mode group books by series, then by index within series.
             local as, bs = a.series, b.series
@@ -627,7 +637,9 @@ local function _getVirtualList(fc, path, collate)
     if level == "root" then
         for i, dk in ipairs(DIMS_ORDER) do
             local dim   = DIMS[dk]
-            local text  = dim.symbol .. "  " .. (_("Browse by") .. " " .. dim.label)
+            local text = dk == "all_books"
+                and (dim.symbol .. "  " .. _("All Books"))
+                or (dim.symbol .. "  " .. (_("Browse by") .. " " .. dim.label))
             local vpath = _dimPath(base_dir, dk)
             if collate then
                 local item = fc:getListItem(nil, text, vpath, _fakeAttr(i), collate)
@@ -637,11 +649,52 @@ local function _getVirtualList(fc, path, collate)
                 dirs[#dirs + 1] = true
             end
         end
+        if collate and base_dir and lfs.attributes(base_dir, "mode") == "directory" then
+            local attr = lfs.attributes(base_dir) or _fakeAttr(#dirs + 1)
+            local item = fc:getListItem(nil, _("Home Folder"), base_dir, attr, collate)
+            item.mandatory = nil
+            item.sui_browsemeta_home_folder = true
+            dirs[#dirs + 1] = item
+        elseif not collate then
+            dirs[#dirs + 1] = true
+        end
         return dirs, files
     end
 
     if not base_dir or not dim_key then return dirs, files end
     _ensureCacheBaseDir(base_dir)
+
+    if level == "all_books" then
+        local cached = _matching_files_cache[path]
+        if not cached then
+            cached = _getMatchingFiles(base_dir, {})
+            _sortFiles(cached, "all_books")
+            _matching_files_cache[path] = cached
+        end
+        for _, row in ipairs(cached) do
+            local fullpath, fname = row[1], row[2]
+            local attr = lfs.attributes(fullpath)
+            if attr and attr.mode == "file" and fc:show_file(fname, fullpath) then
+                local item = fc:getListItem(path, fname, fullpath, attr, collate)
+                item.doc_props = {
+                    display_title = row.title,
+                    title         = row.title,
+                    authors       = row.authors,
+                    series        = row.series,
+                    series_index  = row.series_index,
+                    keywords      = row.keywords,
+                }
+                if collate and row.authors and row.authors ~= "" then
+                    item.mandatory = row.authors:gsub("\n.*", " et al.")
+                elseif collate and row.series and row.series ~= "" then
+                    item.mandatory = row.series
+                        .. (row.series_index and (" #" .. tostring(row.series_index)) or "")
+                end
+                files[#files + 1] = item
+            end
+        end
+        return dirs, files
+    end
 
     if level == "dim_list" then
         local values = _meta_values_cache[path]
@@ -822,7 +875,13 @@ function M.getSavedMode()
 end
 
 function M.setSavedMode(mode)
+    mode = mode or "normal"
     SUISettings:saveSetting(_MODE_KEY, mode)
+    if mode == "normal" then mode = "folder" end
+    if mode == "library_root" or mode == "all_books"
+            or mode == "folder" or DIMS[mode] then
+        SUISettings:saveSetting("simpleui_last_library_mode", mode)
+    end
 end
 
 -- ---------------------------------------------------------------------------
@@ -845,34 +904,41 @@ function M.exitToNormal(fc, fm)
     end
 end
 
-function M.navigateTo(fm, mode)
+function M.navigateTo(fm, mode, base_dir)
     local fc = fm and fm.file_chooser
-    if not fc then return end
+    if not fc then return false end
 
-    local base = _baseDir(fc.path)
+    local base = base_dir or _baseDir(fc.path)
+    mode = mode or "library_root"
 
-    if mode == "normal" then
+    if mode == "normal" or mode == "folder" then
         M.exitToNormal(fc, fm)
-        return
+        return true
     end
 
-    local target = _dimPath(base, mode)
-    -- Always mark the dim_list root as the entry point so the up button is
-    -- never shown when the user is at the top-level Authors/Series list.
+    local target
+    if mode == "library_root" then
+        target = base .. VROOT_SEP
+    elseif mode == "all_books" then
+        target = _dimPath(base, "all_books")
+    elseif DIMS[mode] then
+        target = _dimPath(base, mode)
+    else
+        return false
+    end
+
     fc._browse_by_meta_entry_path = target
-    fm._navbar_suppress_path_change = true
+    if fm then fm._navbar_suppress_path_change = true end
     fc:changeToPath(target)
-    fm._navbar_suppress_path_change = nil
-    if fm.updateTitleBarPath then
-        pcall(function() fm:updateTitleBarPath(target) end)
+    if fm then fm._navbar_suppress_path_change = nil end
+    if fm and fm.updateTitleBarPath then
+        local title = mode == "library_root" and _("Library")
+            or mode == "all_books" and _("All Books") or target
+        pcall(function() fm:updateTitleBarPath(title, true) end)
     end
-    -- Force the titlebar to re-evaluate the back-button state for page 1.
-    -- onGotoPage triggers _resolveIsSub which re-checks the path-based state,
-    -- ensuring the back button is correct when lock_home_folder is active.
-    if fc.onGotoPage then
-        pcall(function() fc:onGotoPage(1) end)
-    end
+    if fc.onGotoPage then pcall(function() fc:onGotoPage(1) end) end
     M.setSavedMode(mode)
+    return true
 end
 
 -- navigateToRoot(fc, fm, mode)
@@ -884,7 +950,8 @@ end
 function M.navigateToRoot(fc, fm, mode)
     if not fc or not mode then return end
     local base   = _baseDir(fc.path)
-    local target = _dimPath(base, mode)
+    local target = mode == "library_root" and (base .. VROOT_SEP)
+        or _dimPath(base, mode)
     -- Re-set the entry path so the up button stays hidden at this level.
     fc._browse_by_meta_entry_path = target
     -- If we are already at the dim_list root, just go to page 1 + refresh.
@@ -899,7 +966,9 @@ function M.navigateToRoot(fc, fm, mode)
         fc:changeToPath(target)
         if fm then fm._navbar_suppress_path_change = nil end
         if fm and fm.updateTitleBarPath then
-            pcall(function() fm:updateTitleBarPath(target) end)
+            local title = mode == "all_books" and _("All Books")
+                or mode == "library_root" and _("Library") or target
+            pcall(function() fm:updateTitleBarPath(title, true) end)
         end
         if fc.onGotoPage then
             pcall(function() fc:onGotoPage(1) end)

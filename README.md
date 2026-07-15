@@ -1,5 +1,7 @@
 # SimpleUI for KOReader
 
+> **Private fork:** this branch tracks immutable upstream releases and carries only the adapters documented in [FORK_MAINTENANCE.md](FORK_MAINTENANCE.md). Releases use versions such as `v2.1.0-fork.1` and update only from the private fork repository.
+
 A clean, distraction-free UI plugin for KOReader that transforms your reading experience. SimpleUI adds a **dedicated Home Screen**, a customisable bottom navigation bar, a top status bar, and a reworked library title bar, giving you instant access to your library, history, collections, and reading stats without navigating through nested menus.
 
 <div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px; max-width: 1000px; justify-content: center;">

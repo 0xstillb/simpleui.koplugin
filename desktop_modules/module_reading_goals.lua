@@ -5,6 +5,7 @@ local Blitbuffer      = require("ffi/blitbuffer")
 local CenterContainer = require("ui/widget/container/centercontainer")
 local Device          = require("device")
 local Font            = require("ui/font")
+local ForkFont        = require("fork/font")
 local FrameContainer  = require("ui/widget/container/framecontainer")
 local Geom            = require("ui/geometry")
 local GestureRange    = require("ui/gesturerange")
@@ -67,8 +68,8 @@ local function _compactDims(scale)
     return {
         row_fs   = row_fs,
         sub_fs   = sub_fs,
-        face_row = Font:getFace(SUIStyle.FACE_REGULAR, row_fs),
-        face_sub = Font:getFace(SUIStyle.FACE_REGULAR,         sub_fs),
+        face_row = ForkFont.faceForText(_("Today"), row_fs, SUIStyle.FACE_REGULAR),
+        face_sub = ForkFont.faceForText(_("Today"), sub_fs, SUIStyle.FACE_REGULAR),
         row_h    = math.max(8, math.floor(_BASE_ROW_H   * scale)),
         row_gap  = math.max(4, math.floor(_BASE_ROW_GAP * scale)),
         bar_h    = math.max(1, math.floor(_BASE_BAR_H   * scale)),
@@ -155,8 +156,8 @@ local function _scaledDims(scale)
     return {
         row_fs     = row_fs,
         sub_fs     = sub_fs,
-        face_row   = Font:getFace(SUIStyle.FACE_REGULAR, row_fs),
-        face_sub   = Font:getFace(SUIStyle.FACE_REGULAR,         sub_fs),
+        face_row   = ForkFont.faceForText(_("Today"), row_fs, SUIStyle.FACE_REGULAR),
+        face_sub   = ForkFont.faceForText(_("Today"), sub_fs, SUIStyle.FACE_REGULAR),
         row_h      = row_h,
         sub_h      = sub_h,
         sub_gap    = sub_gap,

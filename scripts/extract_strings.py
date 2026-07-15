@@ -7,7 +7,6 @@ Supports regular strings with _() and _lc(), and plural strings with N_() and N_
 """
 
 import re
-import datetime
 import pathlib
 from collections import defaultdict
 
@@ -20,8 +19,11 @@ def extract_strings():
     regular_pattern = re.compile(r'(?<!\w)(?:_|_lc)\s*\(\s*"((?:[^"\\]|\\.)*)"')
     plural_pattern = re.compile(r'(?<!\w)(?:N_|N_lc)\s*\(\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"')
 
-    for lua_file in pathlib.Path('.').rglob('*.lua'):
-        if lua_file.name.startswith('.'):  # Skip hidden files
+    for lua_file in sorted(pathlib.Path('.').rglob('*.lua')):
+        # Test payloads and rollback snapshots live under .codex-tmp. Skip
+        # hidden directories at every depth so local QA artifacts cannot
+        # change the release translation template.
+        if any(part.startswith('.') for part in lua_file.parts):
             continue
 
         try:
@@ -58,7 +60,7 @@ def generate_pot(regular_strings, plural_strings):
     lines.append('msgid ""')
     lines.append('msgstr ""')
     lines.append('"Project-Id-Version: simpleui\\n"')
-    lines.append(f'"POT-Creation-Date: {datetime.datetime.now().strftime("%Y-%m-%d %H:%M%z")}\\n"')
+    lines.append('"POT-Creation-Date: 1970-01-01 00:00+0000\\n"')
     lines.append('"MIME-Version: 1.0\\n"')
     lines.append('"Content-Type: text/plain; charset=UTF-8\\n"')
     lines.append('"Content-Transfer-Encoding: 8bit\\n"')

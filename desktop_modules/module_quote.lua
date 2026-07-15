@@ -18,6 +18,7 @@ local Blitbuffer     = require("ffi/blitbuffer")
 
 local Device         = require("device")
 
+local ForkFont        = require("fork/font")
 local Font           = require("ui/font")
 
 local CenterContainer = require("ui/widget/container/centercontainer")
@@ -1103,9 +1104,9 @@ function M.build(w, ctx)
 
 
 
-    local face_quote = Font:getFace(SUIStyle.FACE_REGULAR, quote_fs)
+    local face_quote = ForkFont.thaiCapableFace(quote_fs, SUIStyle.FACE_REGULAR)
 
-    local face_attr  = Font:getFace(SUIStyle.FACE_REGULAR, attr_fs)
+    local face_attr  = ForkFont.thaiCapableFace(attr_fs, SUIStyle.FACE_REGULAR)
 
     local vspan_gap  = VerticalSpan:new{ width = quote_gap }
 

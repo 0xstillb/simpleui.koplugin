@@ -4,25 +4,25 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: simpleui\n"
-"POT-Creation-Date: 2026-07-08 23:58\n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: desktop_modules/module_reading_goals.lua:868
+#: desktop_modules/module_reading_goals.lua:869
 msgid "  Set Goal  (%d hr/month)"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:888
+#: desktop_modules/module_reading_goals.lua:889
 msgid "  Set Goal  (%d min/day)"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:848
+#: desktop_modules/module_reading_goals.lua:849
 msgid "  Set Goal  (%s)"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:867
-#: desktop_modules/module_reading_goals.lua:887
+#: desktop_modules/module_reading_goals.lua:868
+#: desktop_modules/module_reading_goals.lua:888
 msgid "  Set Goal  (disabled)"
 msgstr ""
 
@@ -30,31 +30,32 @@ msgstr ""
 msgid " p."
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:967
+#: desktop_modules/module_reading_goals.lua:968
 msgid "%d hr/month"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:982
+#: desktop_modules/module_reading_goals.lua:983
 msgid "%d min/day"
 msgstr ""
 
-#: desktop_modules/module_recent.lua:162
-#: desktop_modules/module_recent.lua:434
+#: desktop_modules/module_recent.lua:179
+#: desktop_modules/module_recent.lua:451
 #: desktop_modules/module_tbr.lua:372
 msgid "%d%%"
 msgstr ""
 
-#: desktop_modules/module_recent.lua:196
-#: desktop_modules/module_recent.lua:456
-#: desktop_modules/module_tbr.lua:402
 #: desktop_modules/module_coverdeck.lua:838
-#: desktop_modules/module_new_books.lua:218
 #: desktop_modules/module_currently.lua:627
 #: desktop_modules/module_currently.lua:636
+#: desktop_modules/module_new_books.lua:218
+#: desktop_modules/module_recent.lua:68
+#: desktop_modules/module_recent.lua:213
+#: desktop_modules/module_recent.lua:473
+#: desktop_modules/module_tbr.lua:402
 msgid "%d%% Read"
 msgstr ""
 
-#: sui_stats_windows.lua:3443
+#: sui_stats_windows.lua:3445
 msgid "%d/%d days · %d/%d min to next freeze"
 msgstr ""
 
@@ -62,13 +63,13 @@ msgstr ""
 msgid "%s left"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:496
-#: desktop_modules/module_reading_goals.lua:524
 #: desktop_modules/module_coverdeck.lua:843
 #: desktop_modules/module_currently.lua:670
 #: desktop_modules/module_currently.lua:671
 #: desktop_modules/module_currently.lua:728
 #: desktop_modules/module_currently.lua:739
+#: desktop_modules/module_reading_goals.lua:497
+#: desktop_modules/module_reading_goals.lua:525
 msgid "%s read"
 msgstr ""
 
@@ -79,12 +80,12 @@ msgid "%s remaining"
 msgstr ""
 
 #: desktop_modules/module_collections.lua:354
-#: desktop_modules/module_reading_stats.lua:312
 #: desktop_modules/module_quick_actions.lua:492
+#: desktop_modules/module_reading_stats.lua:322
 msgid "(%d/%d — at limit)"
 msgstr ""
 
-#: sui_menu.lua:2802
+#: sui_menu.lua:2803
 msgid "4-Cover Grid (Mosaic View Only)"
 msgstr ""
 
@@ -92,14 +93,14 @@ msgstr ""
 msgid "A freeze can only bridge a single missed day right after an active one — yesterday doesn't qualify."
 msgstr ""
 
-#: sui_menu.lua:4034
-#: sui_menu.lua:4119
+#: sui_menu.lua:4035
+#: sui_menu.lua:4120
 #: sui_presets.lua:914
 #: sui_presets.lua:1000
 msgid "A preset named \"%s\" already exists."
 msgstr ""
 
-#: sui_menu.lua:3980
+#: sui_menu.lua:3981
 #: sui_presets.lua:855
 msgid "A preset named \"%s\" already exists.\nOverwrite it?"
 msgstr ""
@@ -109,7 +110,7 @@ msgstr ""
 msgid "A restart is required to apply the new bar size across all layouts.\n\nRestart now?"
 msgstr ""
 
-#: sui_menu.lua:4302
+#: sui_menu.lua:4303
 msgid "A restart is required to apply the new text size everywhere.\n\nRestart now?"
 msgstr ""
 
@@ -117,7 +118,7 @@ msgstr ""
 msgid "ALL TIME"
 msgstr ""
 
-#: sui_menu.lua:4555
+#: sui_menu.lua:4556
 #: sui_settings_window.lua:298
 #: sui_settings_window.lua:855
 msgid "About"
@@ -127,8 +128,8 @@ msgstr ""
 msgid "Accent / Active Color"
 msgstr ""
 
-#: sui_quickactions.lua:2180
-#: sui_quickactions.lua:2226
+#: sui_quickactions.lua:2186
+#: sui_quickactions.lua:2232
 msgid "Action"
 msgstr ""
 
@@ -136,19 +137,19 @@ msgstr ""
 msgid "Action List"
 msgstr ""
 
-#: sui_quickactions.lua:2430
+#: sui_quickactions.lua:2436
 msgid "Action Type"
 msgstr ""
 
-#: sui_quickactions.lua:1046
+#: sui_quickactions.lua:1048
 msgid "Action error: %s"
 msgstr ""
 
-#: sui_quickactions.lua:2202
+#: sui_quickactions.lua:2208
 msgid "Action name…"
 msgstr ""
 
-#: sui_quickactions.lua:1039
+#: sui_quickactions.lua:1041
 msgid "Action not available: %s"
 msgstr ""
 
@@ -167,22 +168,8 @@ msgstr ""
 msgid "Add Collection"
 msgstr ""
 
-#: sui_homescreen.lua:1899
-#: sui_menu.lua:974
-#: sui_menu.lua:1011
-#: sui_menu.lua:1197
-#: sui_menu.lua:1243
-#: sui_menu.lua:1992
-#: sui_menu.lua:2028
-#: sui_quicksettings_bar.lua:1048
-#: sui_window.lua:766
-#: sui_settings_window.lua:860
 #: desktop_modules/module_action_list.lua:513
 #: desktop_modules/module_action_list.lua:549
-#: desktop_modules/module_reading_stats.lua:668
-#: desktop_modules/module_reading_stats.lua:700
-#: desktop_modules/module_reading_goals.lua:913
-#: desktop_modules/module_reading_goals.lua:942
 #: desktop_modules/module_coverdeck.lua:1250
 #: desktop_modules/module_coverdeck.lua:1286
 #: desktop_modules/module_coverdeck.lua:1400
@@ -191,6 +178,20 @@ msgstr ""
 #: desktop_modules/module_currently.lua:1254
 #: desktop_modules/module_quick_actions.lua:440
 #: desktop_modules/module_quick_actions.lua:476
+#: desktop_modules/module_reading_goals.lua:914
+#: desktop_modules/module_reading_goals.lua:943
+#: desktop_modules/module_reading_stats.lua:678
+#: desktop_modules/module_reading_stats.lua:710
+#: sui_homescreen.lua:1908
+#: sui_menu.lua:974
+#: sui_menu.lua:1011
+#: sui_menu.lua:1197
+#: sui_menu.lua:1243
+#: sui_menu.lua:1992
+#: sui_menu.lua:2028
+#: sui_quicksettings_bar.lua:1048
+#: sui_settings_window.lua:860
+#: sui_window.lua:766
 msgid "Add Item"
 msgstr ""
 
@@ -203,10 +204,10 @@ msgstr ""
 msgid "Add Page"
 msgstr ""
 
-#: sui_menu.lua:1912
-#: sui_quicksettings_bar.lua:1107
 #: desktop_modules/module_action_list.lua:424
 #: desktop_modules/module_quick_actions.lua:345
+#: sui_menu.lua:1912
+#: sui_quicksettings_bar.lua:1107
 msgid "Add at least 2 actions to arrange."
 msgstr ""
 
@@ -214,7 +215,7 @@ msgstr ""
 msgid "Add at least 2 books to arrange."
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:617
+#: desktop_modules/module_reading_stats.lua:627
 msgid "Add at least 2 stats to arrange."
 msgstr ""
 
@@ -230,15 +231,22 @@ msgstr ""
 msgid "Advanced option"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1507
 #: desktop_modules/module_action_list.lua:587
-#: desktop_modules/module_reading_stats.lua:773
-#: desktop_modules/module_clock.lua:851
+#: desktop_modules/module_clock.lua:854
+#: desktop_modules/module_quote.lua:1508
+#: desktop_modules/module_reading_stats.lua:783
 msgid "Alignment"
 msgstr ""
 
-#: sui_window.lua:3149
+#: fork/library_router.lua:24
+#: sui_browsemeta.lua:641
+#: sui_browsemeta.lua:936
+#: sui_browsemeta.lua:969
+msgid "All Books"
+msgstr ""
+
 #: sui_settings_window.lua:633
+#: sui_window.lua:3149
 msgid "All items have already been added."
 msgstr ""
 
@@ -246,7 +254,7 @@ msgstr ""
 msgid "All modules have already been added."
 msgstr ""
 
-#: sui_quickactions.lua:3143
+#: sui_quickactions.lua:3164
 msgid "All recent books are finished."
 msgstr ""
 
@@ -262,14 +270,14 @@ msgstr ""
 msgid "Always"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:835
-#: desktop_modules/module_reading_goals.lua:901
-#: desktop_modules/module_reading_goals.lua:938
-#: desktop_modules/module_reading_goals.lua:955
+#: desktop_modules/module_reading_goals.lua:836
+#: desktop_modules/module_reading_goals.lua:902
+#: desktop_modules/module_reading_goals.lua:939
+#: desktop_modules/module_reading_goals.lua:956
 msgid "Annual Goal"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:387
+#: desktop_modules/module_reading_goals.lua:388
 msgid "Annual Reading Goal"
 msgstr ""
 
@@ -278,6 +286,8 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:897
+#: desktop_modules/module_clock.lua:923
 #: sui_config.lua:853
 #: sui_config.lua:925
 #: sui_menu.lua:1036
@@ -285,12 +295,10 @@ msgstr ""
 #: sui_menu.lua:2344
 #: sui_menu.lua:2416
 #: sui_menu.lua:2453
-#: sui_menu.lua:2850
-#: sui_menu.lua:3211
-#: sui_menu.lua:4296
+#: sui_menu.lua:2851
+#: sui_menu.lua:3212
+#: sui_menu.lua:4297
 #: sui_style.lua:2109
-#: desktop_modules/module_clock.lua:894
-#: desktop_modules/module_clock.lua:920
 msgid "Apply"
 msgstr ""
 
@@ -298,8 +306,8 @@ msgstr ""
 msgid "Apply Palette…"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:61
 #: sui_stats_windows.lua:2835
-#: desktop_modules/module_clock.lua:60
 msgid "April"
 msgstr ""
 
@@ -309,9 +317,9 @@ msgstr ""
 msgid "Arrange"
 msgstr ""
 
-#: sui_menu.lua:1916
 #: desktop_modules/module_action_list.lua:444
 #: desktop_modules/module_quick_actions.lua:363
+#: sui_menu.lua:1916
 msgid "Arrange %s"
 msgstr ""
 
@@ -322,23 +330,23 @@ msgstr ""
 msgid "Arrange Buttons"
 msgstr ""
 
-#: sui_homescreen.lua:1898
-#: sui_menu.lua:686
-#: sui_menu.lua:757
-#: sui_menu.lua:764
-#: sui_menu.lua:1906
-#: sui_topbar.lua:514
-#: sui_bottombar.lua:889
-#: sui_quicksettings_bar.lua:1047
-#: sui_quicksettings_bar.lua:1098
-#: sui_settings_window.lua:41
-#: sui_settings_window.lua:882
 #: desktop_modules/module_action_list.lua:415
 #: desktop_modules/module_coverdeck.lua:1340
 #: desktop_modules/module_coverdeck.lua:1346
 #: desktop_modules/module_currently.lua:1081
 #: desktop_modules/module_currently.lua:1124
 #: desktop_modules/module_quick_actions.lua:336
+#: sui_bottombar.lua:889
+#: sui_homescreen.lua:1907
+#: sui_menu.lua:686
+#: sui_menu.lua:757
+#: sui_menu.lua:764
+#: sui_menu.lua:1906
+#: sui_quicksettings_bar.lua:1047
+#: sui_quicksettings_bar.lua:1098
+#: sui_settings_window.lua:41
+#: sui_settings_window.lua:882
+#: sui_topbar.lua:514
 msgid "Arrange Items"
 msgstr ""
 
@@ -346,7 +354,7 @@ msgstr ""
 msgid "Arrange Quick Settings"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:628
+#: desktop_modules/module_reading_stats.lua:638
 msgid "Arrange Reading Stats"
 msgstr ""
 
@@ -368,8 +376,8 @@ msgstr ""
 msgid "At a Glance"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:62
 #: sui_stats_windows.lua:2836
-#: desktop_modules/module_clock.lua:61
 msgid "August"
 msgstr ""
 
@@ -378,24 +386,25 @@ msgstr ""
 msgid "Author"
 msgstr ""
 
-#: sui_menu.lua:4384
+#: sui_menu.lua:4385
 msgid "Author: %s"
 msgstr ""
 
-#: sui_quickactions.lua:845
+#: fork/library_router.lua:25
+#: sui_browsemeta.lua:79
 #: sui_config.lua:131
-#: sui_browsemeta.lua:77
+#: sui_quickactions.lua:847
 msgid "Authors"
 msgstr ""
 
-#: sui_menu.lua:2813
+#: sui_menu.lua:2814
 msgid "Auto (Single ↔ 4-Cover Grid)"
 msgstr ""
 
+#: desktop_modules/module_collections.lua:748
+#: sui_browsemeta.lua:1230
 #: sui_foldercovers.lua:803
 #: sui_foldercovers.lua:860
-#: sui_browsemeta.lua:1161
-#: desktop_modules/module_collections.lua:748
 msgid "Auto (first book)"
 msgstr ""
 
@@ -403,23 +412,23 @@ msgstr ""
 msgid "Auto-rotate"
 msgstr ""
 
-#: sui_menu.lua:4389
+#: sui_menu.lua:4390
 msgid "Automatic Update Check"
 msgstr ""
 
 #: sui_stats_windows.lua:1210
 #: sui_stats_windows.lua:2415
-#: sui_stats_windows.lua:3906
+#: sui_stats_windows.lua:3908
 msgid "Average per day"
 msgstr ""
 
 #: sui_stats_windows.lua:1212
-#: sui_stats_windows.lua:3908
+#: sui_stats_windows.lua:3910
 msgid "Average per page"
 msgstr ""
 
-#: sui_titlebar.lua:103
-#: sui_titlebar.lua:109
+#: sui_titlebar.lua:110
+#: sui_titlebar.lua:116
 msgid "Back"
 msgstr ""
 
@@ -427,25 +436,25 @@ msgstr ""
 msgid "Back Button"
 msgstr ""
 
-#: sui_menu.lua:3115
-#: sui_menu.lua:3124
-#: sui_menu.lua:3130
 #: desktop_modules/module_collections.lua:929
+#: sui_menu.lua:3116
+#: sui_menu.lua:3125
+#: sui_menu.lua:3131
 msgid "Badge"
 msgstr ""
 
-#: sui_menu.lua:2843
+#: sui_menu.lua:2844
 msgid "Badge Size"
 msgstr ""
 
-#: sui_menu.lua:2831
+#: sui_menu.lua:2832
 msgid "Badges"
 msgstr ""
 
 #: sui_foldercovers.lua:293
-#: sui_menu.lua:3048
-#: sui_menu.lua:3057
-#: sui_menu.lua:3063
+#: sui_menu.lua:3049
+#: sui_menu.lua:3058
+#: sui_menu.lua:3064
 msgid "Banner"
 msgstr ""
 
@@ -458,13 +467,13 @@ msgstr ""
 msgid "Bar Style"
 msgstr ""
 
+#: desktop_modules/module_quick_actions.lua:595
 #: sui_menu.lua:1284
 #: sui_quicksettings_bar.lua:1338
-#: desktop_modules/module_quick_actions.lua:595
 msgid "Bare"
 msgstr ""
 
-#: sui_menu.lua:4517
+#: sui_menu.lua:4518
 #: sui_settings_window.lua:258
 #: sui_settings_window.lua:852
 msgid "Bars"
@@ -474,8 +483,8 @@ msgstr ""
 msgid "Battery"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:905
-#: desktop_modules/module_clock.lua:913
+#: desktop_modules/module_clock.lua:908
+#: desktop_modules/module_clock.lua:916
 msgid "Battery Spacing"
 msgstr ""
 
@@ -494,15 +503,15 @@ msgstr ""
 msgid "Book Cover Transition"
 msgstr ""
 
-#: sui_quickactions.lua:1959
+#: sui_quickactions.lua:1961
 msgid "Book Info"
 msgstr ""
 
-#: sui_stats_windows.lua:3959
+#: sui_stats_windows.lua:3961
 msgid "Book Statistics"
 msgstr ""
 
-#: main.lua:1110
+#: main.lua:1114
 msgid "Book statistics"
 msgstr ""
 
@@ -518,21 +527,25 @@ msgstr ""
 msgid "Bookmark browser not available."
 msgstr ""
 
-#: sui_quickactions.lua:742
 #: sui_config.lua:124
+#: sui_quickactions.lua:744
 msgid "Bookmarks"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:388
+#: sui_browsemeta.lua:78
+msgid "Books"
+msgstr ""
+
+#: desktop_modules/module_reading_goals.lua:389
 msgid "Books to read in %s:"
 msgstr ""
 
-#: sui_menu.lua:2866
-#: sui_menu.lua:2873
-#: sui_menu.lua:2888
-#: sui_menu.lua:3279
-#: sui_menu.lua:3298
 #: desktop_modules/module_collections.lua:950
+#: sui_menu.lua:2867
+#: sui_menu.lua:2874
+#: sui_menu.lua:2889
+#: sui_menu.lua:3280
+#: sui_menu.lua:3299
 msgid "Bottom"
 msgstr ""
 
@@ -557,13 +570,13 @@ msgstr ""
 msgid "Briefly show the book cover full-screen when opening or closing a book, masking the page-layout flash. Normally requires the book to already be indexed by the cover browser (its cover must have been seen at least once in a grid/list view) — see \"High-Quality Cover\" below to also cover un-indexed books."
 msgstr ""
 
-#: sui_quickactions.lua:783
 #: sui_config.lua:126
 #: sui_config.lua:168
+#: sui_quickactions.lua:785
 msgid "Brightness"
 msgstr ""
 
-#: sui_titlebar.lua:105
+#: sui_titlebar.lua:112
 msgid "Browse"
 msgstr ""
 
@@ -587,22 +600,22 @@ msgstr ""
 msgid "Browse Icons"
 msgstr ""
 
-#: sui_browsemeta.lua:630
+#: sui_browsemeta.lua:642
 msgid "Browse by"
 msgstr ""
 
-#: sui_quickactions.lua:852
-#: sui_quickactions.lua:870
-#: sui_quickactions.lua:888
+#: sui_quickactions.lua:854
+#: sui_quickactions.lua:872
+#: sui_quickactions.lua:890
 msgid "Browse by Authors/Series/Tags not available."
 msgstr ""
 
-#: sui_titlebar.lua:993
+#: sui_titlebar.lua:1001
 msgid "Browse library"
 msgstr ""
 
-#: sui_quicksettings_bar.lua:1351
 #: desktop_modules/module_quick_actions.lua:608
+#: sui_quicksettings_bar.lua:1351
 msgid "Button Background"
 msgstr ""
 
@@ -610,12 +623,16 @@ msgstr ""
 msgid "Button Size"
 msgstr ""
 
-#: sui_quicksettings_bar.lua:1315
 #: desktop_modules/module_quick_actions.lua:572
+#: sui_quicksettings_bar.lua:1315
 msgid "Button Type"
 msgstr ""
 
-#: sui_titlebar.lua:997
+#: sui_titlebar.lua:1005
+msgid "By Books"
+msgstr ""
+
+#: sui_titlebar.lua:1006
 msgid "By author"
 msgstr ""
 
@@ -623,11 +640,11 @@ msgstr ""
 msgid "By default the cover is stretched to fill the whole screen, which can distort it if its proportions don't match your screen's. When on, the cover keeps its original proportions instead, centered over a black background."
 msgstr ""
 
-#: sui_titlebar.lua:998
+#: sui_titlebar.lua:1007
 msgid "By series"
 msgstr ""
 
-#: sui_titlebar.lua:999
+#: sui_titlebar.lua:1008
 msgid "By tags"
 msgstr ""
 
@@ -635,27 +652,23 @@ msgstr ""
 msgid "CALENDAR"
 msgstr ""
 
-#: sui_quickactions.lua:455
-#: sui_quickactions.lua:1416
-#: sui_quickactions.lua:1699
-#: sui_quickactions.lua:1823
-#: sui_quickactions.lua:1845
-#: sui_quickactions.lua:1939
-#: sui_quickactions.lua:2217
-#: sui_quickactions.lua:2288
-#: sui_quickactions.lua:2314
-#: sui_quickactions.lua:2339
-#: sui_quickactions.lua:2417
-#: sui_quickactions.lua:2441
-#: sui_quickactions.lua:2716
-#: sui_quickactions.lua:3081
-#: sui_titlebar.lua:1000
+#: desktop_modules/module_clock.lua:898
+#: desktop_modules/module_clock.lua:924
+#: desktop_modules/module_collections.lua:774
+#: desktop_modules/module_quote.lua:1255
+#: desktop_modules/module_reading_goals.lua:392
+#: desktop_modules/module_reading_goals.lua:408
+#: desktop_modules/module_reading_goals.lua:425
+#: desktop_modules/module_reading_goals.lua:443
+#: sui_browsemeta.lua:1154
+#: sui_browsemeta.lua:1262
+#: sui_browsemeta.lua:1472
+#: sui_config.lua:854
+#: sui_config.lua:926
 #: sui_foldercovers.lua:747
 #: sui_foldercovers.lua:831
 #: sui_foldercovers.lua:888
 #: sui_foldercovers.lua:1257
-#: sui_config.lua:854
-#: sui_config.lua:926
 #: sui_menu.lua:642
 #: sui_menu.lua:907
 #: sui_menu.lua:1037
@@ -663,27 +676,18 @@ msgstr ""
 #: sui_menu.lua:2345
 #: sui_menu.lua:2417
 #: sui_menu.lua:2454
-#: sui_menu.lua:2851
-#: sui_menu.lua:3212
-#: sui_menu.lua:3948
-#: sui_menu.lua:3982
-#: sui_menu.lua:4011
-#: sui_menu.lua:4028
-#: sui_menu.lua:4054
-#: sui_menu.lua:4095
-#: sui_menu.lua:4113
-#: sui_menu.lua:4140
-#: sui_menu.lua:4297
-#: sui_menu.lua:4424
-#: sui_stats_windows.lua:645
-#: sui_stats_windows.lua:771
-#: sui_browsemeta.lua:1085
-#: sui_browsemeta.lua:1193
-#: sui_browsemeta.lua:1403
-#: sui_style.lua:1401
-#: sui_style.lua:2105
-#: sui_updater.lua:483
-#: sui_updater.lua:500
+#: sui_menu.lua:2852
+#: sui_menu.lua:3213
+#: sui_menu.lua:3949
+#: sui_menu.lua:3983
+#: sui_menu.lua:4012
+#: sui_menu.lua:4029
+#: sui_menu.lua:4055
+#: sui_menu.lua:4096
+#: sui_menu.lua:4114
+#: sui_menu.lua:4141
+#: sui_menu.lua:4298
+#: sui_menu.lua:4425
 #: sui_presets.lua:818
 #: sui_presets.lua:857
 #: sui_presets.lua:887
@@ -692,45 +696,58 @@ msgstr ""
 #: sui_presets.lua:972
 #: sui_presets.lua:990
 #: sui_presets.lua:1019
-#: desktop_modules/module_quote.lua:1254
-#: desktop_modules/module_collections.lua:774
-#: desktop_modules/module_reading_goals.lua:391
-#: desktop_modules/module_reading_goals.lua:407
-#: desktop_modules/module_reading_goals.lua:424
-#: desktop_modules/module_reading_goals.lua:442
-#: desktop_modules/module_clock.lua:895
-#: desktop_modules/module_clock.lua:921
+#: sui_quickactions.lua:455
+#: sui_quickactions.lua:1418
+#: sui_quickactions.lua:1701
+#: sui_quickactions.lua:1825
+#: sui_quickactions.lua:1847
+#: sui_quickactions.lua:1941
+#: sui_quickactions.lua:2223
+#: sui_quickactions.lua:2294
+#: sui_quickactions.lua:2320
+#: sui_quickactions.lua:2345
+#: sui_quickactions.lua:2423
+#: sui_quickactions.lua:2447
+#: sui_quickactions.lua:2722
+#: sui_quickactions.lua:3102
+#: sui_stats_windows.lua:645
+#: sui_stats_windows.lua:771
+#: sui_style.lua:1401
+#: sui_style.lua:2105
+#: sui_titlebar.lua:1009
+#: sui_updater.lua:479
+#: sui_updater.lua:496
 msgid "Cancel"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:731
+#: desktop_modules/module_reading_stats.lua:741
 msgid "Cards"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:741
+#: desktop_modules/module_reading_stats.lua:751
 msgid "Cards - Transparent"
 msgstr ""
 
-#: sui_menu.lua:702
-#: sui_menu.lua:937
-#: sui_menu.lua:3278
-#: sui_menu.lua:3291
-#: desktop_modules/module_quote.lua:128
-#: desktop_modules/module_quote.lua:1517
 #: desktop_modules/module_action_list.lua:75
 #: desktop_modules/module_action_list.lua:597
+#: desktop_modules/module_clock.lua:119
+#: desktop_modules/module_clock.lua:866
+#: desktop_modules/module_quote.lua:129
+#: desktop_modules/module_quote.lua:1518
 #: desktop_modules/module_reading_stats.lua:68
-#: desktop_modules/module_reading_stats.lua:787
-#: desktop_modules/module_clock.lua:117
-#: desktop_modules/module_clock.lua:863
+#: desktop_modules/module_reading_stats.lua:797
+#: sui_menu.lua:702
+#: sui_menu.lua:937
+#: sui_menu.lua:3279
+#: sui_menu.lua:3292
 msgid "Center"
 msgstr ""
 
-#: sui_menu.lua:4400
+#: sui_menu.lua:4401
 msgid "Check for Updates"
 msgstr ""
 
-#: sui_updater.lua:616
+#: sui_updater.lua:612
 msgid "Checking for updates…"
 msgstr ""
 
@@ -738,17 +755,17 @@ msgstr ""
 msgid "Choose your initial layout"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:537
 #: sui_config.lua:166
 #: sui_presets.lua:137
-#: desktop_modules/module_clock.lua:534
 msgid "Clock"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:829
+#: desktop_modules/module_clock.lua:832
 msgid "Clock Style"
 msgstr ""
 
-#: sui_titlebar.lua:108
+#: sui_titlebar.lua:115
 msgid "Close"
 msgstr ""
 
@@ -756,26 +773,26 @@ msgstr ""
 msgid "Closing Book Notice"
 msgstr ""
 
-#: main.lua:1766
+#: main.lua:1780
 msgid "Closing book…"
 msgstr ""
 
-#: sui_quickactions.lua:1871
+#: sui_quickactions.lua:1873
 msgid "Codepoint out of valid Unicode range (0–10FFFF)."
 msgstr ""
 
-#: sui_quickactions.lua:2290
-#: sui_quickactions.lua:2433
+#: sui_quickactions.lua:2296
+#: sui_quickactions.lua:2439
 msgid "Collection"
 msgstr ""
 
+#: sui_browsemeta.lua:1194
 #: sui_foldercovers.lua:774
-#: sui_browsemeta.lua:1125
 msgid "Collection \"%1\" created with %2 books."
 msgstr ""
 
+#: sui_browsemeta.lua:1169
 #: sui_foldercovers.lua:759
-#: sui_browsemeta.lua:1100
 msgid "Collection already exists: %1"
 msgstr ""
 
@@ -784,14 +801,10 @@ msgstr ""
 msgid "Collection is empty."
 msgstr ""
 
-#: sui_quickactions.lua:2797
+#: sui_quickactions.lua:2818
 msgid "Collection not available: %s"
 msgstr ""
 
-#: sui_quickactions.lua:441
-#: sui_quickactions.lua:627
-#: sui_quickactions.lua:1961
-#: sui_config.lua:118
 #: desktop_modules/module_collections.lua:338
 #: desktop_modules/module_collections.lua:339
 #: desktop_modules/module_collections.lua:359
@@ -801,6 +814,10 @@ msgstr ""
 #: desktop_modules/module_collections.lua:841
 #: desktop_modules/module_collections.lua:909
 #: desktop_modules/module_coverdeck.lua:1209
+#: sui_config.lua:118
+#: sui_quickactions.lua:441
+#: sui_quickactions.lua:629
+#: sui_quickactions.lua:1963
 msgid "Collections"
 msgstr ""
 
@@ -808,7 +825,7 @@ msgstr ""
 msgid "Collections (%1)"
 msgstr ""
 
-#: sui_quickactions.lua:634
+#: sui_quickactions.lua:636
 msgid "Collections not available."
 msgstr ""
 
@@ -816,30 +833,30 @@ msgstr ""
 msgid "Collections: Back Button"
 msgstr ""
 
-#: sui_menu.lua:2911
-#: sui_menu.lua:2965
-#: sui_menu.lua:3019
-#: sui_menu.lua:3086
-#: sui_menu.lua:3153
-#: sui_menu.lua:3307
+#: sui_menu.lua:2912
+#: sui_menu.lua:2966
+#: sui_menu.lua:3020
+#: sui_menu.lua:3087
+#: sui_menu.lua:3154
+#: sui_menu.lua:3308
 msgid "Color"
 msgstr ""
 
-#: sui_menu.lua:1785
-#: desktop_modules/module_reading_goals.lua:1059
 #: desktop_modules/module_currently.lua:1535
+#: desktop_modules/module_reading_goals.lua:1060
+#: sui_menu.lua:1785
 msgid "Compact"
 msgstr ""
 
-#: sui_quickactions.lua:1822
+#: sui_quickactions.lua:1824
 msgid "Confirm"
 msgstr ""
 
-#: sui_quickactions.lua:660
 #: sui_config.lua:121
 #: sui_onboarding.lua:253
 #: sui_onboarding.lua:259
 #: sui_onboarding.lua:265
+#: sui_quickactions.lua:662
 msgid "Continue"
 msgstr ""
 
@@ -859,13 +876,13 @@ msgstr ""
 msgid "Could not open zip (invalid format or corrupted)"
 msgstr ""
 
+#: desktop_modules/module_coverdeck.lua:451
 #: sui_presets.lua:207
 #: sui_presets.lua:230
-#: desktop_modules/module_coverdeck.lua:451
 msgid "Cover Deck"
 msgstr ""
 
-#: sui_menu.lua:2783
+#: sui_menu.lua:2784
 msgid "Cover Settings"
 msgstr ""
 
@@ -885,14 +902,14 @@ msgstr ""
 msgid "Cover for \"%s\""
 msgstr ""
 
-#: desktop_modules/module_recent.lua:515
-#: desktop_modules/module_recent.lua:517
 #: desktop_modules/module_coverdeck.lua:1097
 #: desktop_modules/module_coverdeck.lua:1098
-#: desktop_modules/module_new_books.lua:339
-#: desktop_modules/module_new_books.lua:341
 #: desktop_modules/module_currently.lua:1011
 #: desktop_modules/module_currently.lua:1012
+#: desktop_modules/module_new_books.lua:339
+#: desktop_modules/module_new_books.lua:341
+#: desktop_modules/module_recent.lua:533
+#: desktop_modules/module_recent.lua:535
 msgid "Cover size"
 msgstr ""
 
@@ -900,19 +917,19 @@ msgstr ""
 msgid "Covers"
 msgstr ""
 
+#: sui_browsemeta.lua:1161
 #: sui_foldercovers.lua:752
-#: sui_browsemeta.lua:1092
 msgid "Create"
 msgstr ""
 
-#: sui_quickactions.lua:1448
-#: sui_quickactions.lua:2623
+#: sui_quickactions.lua:1450
+#: sui_quickactions.lua:2629
 msgid "Create Quick Action"
 msgstr ""
 
+#: sui_browsemeta.lua:1464
 #: sui_foldercovers.lua:965
 #: sui_foldercovers.lua:1249
-#: sui_browsemeta.lua:1395
 msgid "Create collection"
 msgstr ""
 
@@ -921,12 +938,12 @@ msgstr ""
 msgid "Current streak"
 msgstr ""
 
-#: sui_presets.lua:137
-#: sui_presets.lua:172
 #: desktop_modules/module_currently.lua:285
 #: desktop_modules/module_currently.lua:286
 #: desktop_modules/module_currently.lua:408
 #: desktop_modules/module_currently.lua:1477
+#: sui_presets.lua:137
+#: sui_presets.lua:172
 msgid "Currently Reading"
 msgstr ""
 
@@ -934,16 +951,16 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
-#: sui_quickactions.lua:1678
-#: sui_quickactions.lua:1681
+#: sui_quickactions.lua:1680
+#: sui_quickactions.lua:1683
 msgid "Custom Actions"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1404
+#: desktop_modules/module_quote.lua:1405
 msgid "Custom File"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1453
+#: desktop_modules/module_quote.lua:1454
 msgid "Custom File + My Highlights"
 msgstr ""
 
@@ -966,14 +983,14 @@ msgstr ""
 msgid "DAY STREAK"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:875
-#: desktop_modules/module_reading_goals.lua:903
-#: desktop_modules/module_reading_goals.lua:940
-#: desktop_modules/module_reading_goals.lua:985
+#: desktop_modules/module_reading_goals.lua:876
+#: desktop_modules/module_reading_goals.lua:904
+#: desktop_modules/module_reading_goals.lua:941
+#: desktop_modules/module_reading_goals.lua:986
 msgid "Daily Goal"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:439
+#: desktop_modules/module_reading_goals.lua:440
 msgid "Daily Reading Goal"
 msgstr ""
 
@@ -985,19 +1002,19 @@ msgstr ""
 msgid "Daily avg — Time"
 msgstr ""
 
-#: sui_menu.lua:2913
-#: sui_menu.lua:2918
-#: sui_menu.lua:2967
-#: sui_menu.lua:2972
-#: sui_menu.lua:3021
-#: sui_menu.lua:3026
-#: sui_menu.lua:3088
-#: sui_menu.lua:3093
-#: sui_menu.lua:3155
-#: sui_menu.lua:3160
-#: sui_menu.lua:3309
-#: sui_menu.lua:3321
 #: desktop_modules/module_collections.lua:959
+#: sui_menu.lua:2914
+#: sui_menu.lua:2919
+#: sui_menu.lua:2968
+#: sui_menu.lua:2973
+#: sui_menu.lua:3022
+#: sui_menu.lua:3027
+#: sui_menu.lua:3089
+#: sui_menu.lua:3094
+#: sui_menu.lua:3156
+#: sui_menu.lua:3161
+#: sui_menu.lua:3310
+#: sui_menu.lua:3322
 msgid "Dark"
 msgstr ""
 
@@ -1005,8 +1022,8 @@ msgstr ""
 msgid "Dark Slate"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:879
-#: desktop_modules/module_clock.lua:887
+#: desktop_modules/module_clock.lua:882
+#: desktop_modules/module_clock.lua:890
 msgid "Date Spacing"
 msgstr ""
 
@@ -1019,7 +1036,7 @@ msgid "Date started"
 msgstr ""
 
 #: sui_stats_windows.lua:950
-#: sui_stats_windows.lua:3675
+#: sui_stats_windows.lua:3677
 msgid "Days"
 msgstr ""
 
@@ -1028,36 +1045,40 @@ msgstr ""
 msgid "Days of reading"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:63
 #: sui_stats_windows.lua:2837
-#: desktop_modules/module_clock.lua:62
 msgid "December"
 msgstr ""
 
-#: sui_quickactions.lua:1900
-#: sui_quickactions.lua:2157
-#: sui_titlebar.lua:996
+#: desktop_modules/module_currently.lua:1525
+#: desktop_modules/module_reading_goals.lua:1052
 #: sui_menu.lua:451
 #: sui_menu.lua:580
 #: sui_menu.lua:1260
 #: sui_menu.lua:1786
-#: desktop_modules/module_reading_goals.lua:1051
-#: desktop_modules/module_currently.lua:1525
+#: sui_quickactions.lua:1902
+#: sui_quickactions.lua:2163
+#: sui_titlebar.lua:1004
 msgid "Default"
 msgstr ""
 
-#: sui_quickactions.lua:2158
+#: sui_quickactions.lua:2164
 msgid "Default (Folder)"
 msgstr ""
 
-#: sui_quickactions.lua:2159
+#: sui_quickactions.lua:2165
 msgid "Default (Plugin)"
 msgstr ""
 
-#: sui_quickactions.lua:2160
+#: sui_quickactions.lua:2166
 msgid "Default (System)"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1340
+#: fork/library_router.lua:118
+msgid "Default Library View"
+msgstr ""
+
+#: desktop_modules/module_quote.lua:1341
 msgid "Default Quotes"
 msgstr ""
 
@@ -1077,44 +1098,44 @@ msgstr ""
 msgid "Default: System"
 msgstr ""
 
-#: sui_quickactions.lua:1415
-#: sui_quickactions.lua:2710
-#: sui_quickactions.lua:2715
-#: sui_menu.lua:4050
-#: sui_menu.lua:4053
-#: sui_menu.lua:4094
-#: sui_window.lua:1790
-#: sui_window.lua:2632
+#: sui_menu.lua:4051
+#: sui_menu.lua:4054
+#: sui_menu.lua:4095
 #: sui_presets.lua:928
 #: sui_presets.lua:931
 #: sui_presets.lua:971
+#: sui_quickactions.lua:1417
+#: sui_quickactions.lua:2716
+#: sui_quickactions.lua:2721
 #: sui_settings_window.lua:352
 #: sui_settings_window.lua:468
+#: sui_window.lua:1790
+#: sui_window.lua:2632
 msgid "Delete"
 msgstr ""
 
-#: sui_menu.lua:4423
+#: sui_menu.lua:4424
 msgid "Delete Settings"
 msgstr ""
 
-#: sui_menu.lua:4052
-#: sui_menu.lua:4093
+#: sui_menu.lua:4053
+#: sui_menu.lua:4094
 #: sui_presets.lua:930
 #: sui_presets.lua:970
 msgid "Delete preset \"%s\"?"
 msgstr ""
 
-#: sui_quickactions.lua:1414
-#: sui_quickactions.lua:2714
+#: sui_quickactions.lua:1416
+#: sui_quickactions.lua:2720
 msgid "Delete quick action \"%s\"?"
 msgstr ""
 
-#: sui_quickactions.lua:1964
+#: sui_quickactions.lua:1966
 msgid "Dictionary Lookup"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:831
-#: desktop_modules/module_clock.lua:835
+#: desktop_modules/module_clock.lua:834
+#: desktop_modules/module_clock.lua:838
 msgid "Digital"
 msgstr ""
 
@@ -1130,11 +1151,11 @@ msgstr ""
 msgid "Disk Usage"
 msgstr ""
 
-#: sui_quickactions.lua:2765
+#: sui_quickactions.lua:2780
 msgid "Dispatcher not available."
 msgstr ""
 
-#: sui_menu.lua:3479
+#: sui_menu.lua:3480
 msgid "Display"
 msgstr ""
 
@@ -1142,7 +1163,7 @@ msgstr ""
 msgid "Do something"
 msgstr ""
 
-#: sui_quickactions.lua:2408
+#: sui_quickactions.lua:2414
 msgid "Done"
 msgstr ""
 
@@ -1150,23 +1171,23 @@ msgstr ""
 msgid "Dot Pager"
 msgstr ""
 
-#: sui_updater.lua:499
+#: sui_updater.lua:495
 msgid "Download and install"
 msgstr ""
 
-#: sui_updater.lua:498
+#: sui_updater.lua:494
 msgid "Download and install now?"
 msgstr ""
 
-#: sui_updater.lua:420
+#: sui_updater.lua:416
 msgid "Download error: "
 msgstr ""
 
-#: sui_updater.lua:394
+#: sui_updater.lua:390
 msgid "Downloading Simple UI %s…"
 msgstr ""
 
-#: sui_quickactions.lua:2699
+#: sui_quickactions.lua:2705
 msgid "Edit"
 msgstr ""
 
@@ -1181,22 +1202,22 @@ msgstr ""
 msgid "Edit Layout"
 msgstr ""
 
-#: sui_quickactions.lua:2083
+#: sui_quickactions.lua:2089
 msgid "Edit Quick Action"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:199
-#: desktop_modules/module_clock.lua:248
+#: desktop_modules/module_clock.lua:201
+#: desktop_modules/module_clock.lua:250
 msgid "Eight"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:209
-#: desktop_modules/module_clock.lua:251
+#: desktop_modules/module_clock.lua:211
+#: desktop_modules/module_clock.lua:253
 msgid "Eighteen"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:202
-#: desktop_modules/module_clock.lua:249
+#: desktop_modules/module_clock.lua:204
+#: desktop_modules/module_clock.lua:251
 msgid "Eleven"
 msgstr ""
 
@@ -1204,9 +1225,9 @@ msgstr ""
 msgid "Empty"
 msgstr ""
 
-#: sui_quickactions.lua:853
-#: sui_quickactions.lua:871
-#: sui_quickactions.lua:889
+#: sui_quickactions.lua:855
+#: sui_quickactions.lua:873
+#: sui_quickactions.lua:891
 msgid "Enable 'Browse by Author / Series / Tags' in the library menu first."
 msgstr ""
 
@@ -1246,23 +1267,23 @@ msgstr ""
 msgid "Enter a hex color (#RRGGBB). On greyscale e-ink the perceived brightness is used."
 msgstr ""
 
-#: sui_quickactions.lua:1842
+#: sui_quickactions.lua:1844
 msgid "Enter the Unicode codepoint (hex) of a Nerd Fonts symbol.\nYou can look up codes with wakamaifondue.com using the file:\n  /koreader/fonts/nerdfonts/symbols.ttf\nLeave blank and press OK to remove a Nerd Font icon."
 msgstr ""
 
-#: sui_menu.lua:3811
+#: sui_menu.lua:3812
 msgid "Error applying pack:"
 msgstr ""
 
-#: sui_updater.lua:621
+#: sui_updater.lua:617
 msgid "Error checking for updates."
 msgstr ""
 
-#: sui_updater.lua:626
+#: sui_updater.lua:622
 msgid "Error checking for updates: "
 msgstr ""
 
-#: sui_menu.lua:4232
+#: sui_menu.lua:4233
 #: sui_presets.lua:1109
 msgid "Error exporting preset: "
 msgstr ""
@@ -1271,16 +1292,16 @@ msgstr ""
 msgid "Error extracting zip: "
 msgstr ""
 
-#: sui_menu.lua:4199
+#: sui_menu.lua:4200
 #: sui_presets.lua:1077
 msgid "Error importing preset: "
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:757
+#: desktop_modules/module_reading_goals.lua:758
 msgid "Error in Reading Goals: check crash.log"
 msgstr ""
 
-#: sui_menu.lua:3772
+#: sui_menu.lua:3773
 msgid "Error installing pack:"
 msgstr ""
 
@@ -1293,7 +1314,7 @@ msgstr ""
 msgid "Excluded"
 msgstr ""
 
-#: sui_menu.lua:4215
+#: sui_menu.lua:4216
 #: sui_presets.lua:1093
 msgid "Export preset"
 msgstr ""
@@ -1302,27 +1323,27 @@ msgstr ""
 msgid "Extra Small"
 msgstr ""
 
-#: sui_updater.lua:421
+#: sui_updater.lua:417
 msgid "Extraction error: "
 msgstr ""
 
-#: sui_stats_windows.lua:3493
+#: sui_stats_windows.lua:3495
 msgid "FREEZES"
 msgstr ""
 
-#: sui_menu.lua:4416
+#: sui_menu.lua:4417
 msgid "Factory Reset"
 msgstr ""
 
-#: sui_menu.lua:3188
+#: sui_menu.lua:3189
 msgid "Fade Finished Books"
 msgstr ""
 
-#: sui_menu.lua:3204
+#: sui_menu.lua:3205
 msgid "Fade Intensity"
 msgstr ""
 
-#: sui_menu.lua:3205
+#: sui_menu.lua:3206
 msgid "Fades finished book covers towards white.\n50% is the default."
 msgstr ""
 
@@ -1330,20 +1351,20 @@ msgstr ""
 msgid "Fades the wallpaper towards white to improve text readability.\n0% is the default (no lightening)."
 msgstr ""
 
-#: sui_quickactions.lua:729
-#: sui_quickactions.lua:1960
-#: sui_config.lua:123
 #: desktop_modules/module_coverdeck.lua:1167
 #: desktop_modules/module_coverdeck.lua:1196
+#: sui_config.lua:123
+#: sui_quickactions.lua:731
+#: sui_quickactions.lua:1962
 msgid "Favorites"
 msgstr ""
 
-#: sui_quickactions.lua:736
+#: sui_quickactions.lua:738
 msgid "Favorites not available."
 msgstr ""
 
+#: desktop_modules/module_clock.lua:61
 #: sui_stats_windows.lua:2835
-#: desktop_modules/module_clock.lua:60
 msgid "February"
 msgstr ""
 
@@ -1351,21 +1372,21 @@ msgstr ""
 msgid "Fetching bookmarks\xe2\x80\xa6"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:206
-#: desktop_modules/module_clock.lua:250
+#: desktop_modules/module_clock.lua:208
+#: desktop_modules/module_clock.lua:252
 msgid "Fifteen"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:218
-#: desktop_modules/module_clock.lua:256
+#: desktop_modules/module_clock.lua:220
+#: desktop_modules/module_clock.lua:258
 msgid "Fifty"
 msgstr ""
 
-#: sui_quickactions.lua:717
+#: sui_quickactions.lua:719
 msgid "File Manager not available."
 msgstr ""
 
-#: sui_quickactions.lua:1962
+#: sui_quickactions.lua:1964
 msgid "File Search"
 msgstr ""
 
@@ -1373,31 +1394,31 @@ msgstr ""
 msgid "File not found: "
 msgstr ""
 
-#: sui_menu.lua:3181
+#: sui_menu.lua:3182
 msgid "Finished Books"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:196
-#: desktop_modules/module_clock.lua:247
+#: desktop_modules/module_clock.lua:198
+#: desktop_modules/module_clock.lua:249
 msgid "Five"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1532
+#: desktop_modules/module_quote.lua:1533
 msgid "Fixed Height"
 msgstr ""
 
-#: sui_menu.lua:4318
-#: sui_quicksettings_bar.lua:1375
-#: desktop_modules/module_reading_stats.lua:751
 #: desktop_modules/module_quick_actions.lua:632
+#: desktop_modules/module_reading_stats.lua:761
+#: sui_menu.lua:4319
+#: sui_quicksettings_bar.lua:1375
 msgid "Flat"
 msgstr ""
 
-#: sui_quickactions.lua:2431
+#: sui_quickactions.lua:2437
 msgid "Folder"
 msgstr ""
 
-#: sui_menu.lua:2788
+#: sui_menu.lua:2789
 msgid "Folder Cover Type"
 msgstr ""
 
@@ -1409,21 +1430,21 @@ msgstr ""
 msgid "Folder Covers: Empty Folder"
 msgstr ""
 
-#: sui_menu.lua:3225
+#: sui_menu.lua:3226
 msgid "Folder Name"
 msgstr ""
 
-#: sui_menu.lua:3334
+#: sui_menu.lua:3335
 msgid "Folder Name Text Size"
 msgstr ""
 
-#: sui_quickactions.lua:1963
+#: sui_quickactions.lua:1965
 msgid "Folder Shortcuts"
 msgstr ""
 
+#: sui_browsemeta.lua:1266
 #: sui_foldercovers.lua:835
 #: sui_foldercovers.lua:892
-#: sui_browsemeta.lua:1197
 msgid "Folder cover"
 msgstr ""
 
@@ -1432,37 +1453,37 @@ msgstr ""
 msgid "Font weight"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:217
-#: desktop_modules/module_clock.lua:256
+#: desktop_modules/module_clock.lua:219
+#: desktop_modules/module_clock.lua:258
 msgid "Forty"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:195
-#: desktop_modules/module_clock.lua:247
+#: desktop_modules/module_clock.lua:197
+#: desktop_modules/module_clock.lua:249
 msgid "Four"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:205
-#: desktop_modules/module_clock.lua:250
+#: desktop_modules/module_clock.lua:207
+#: desktop_modules/module_clock.lua:252
 msgid "Fourteen"
 msgstr ""
 
 #: desktop_modules/module_collections.lua:911
-#: desktop_modules/module_recent.lua:543
-#: desktop_modules/module_tbr.lua:757
-#: desktop_modules/module_reading_goals.lua:1071
-#: desktop_modules/module_new_books.lua:360
 #: desktop_modules/module_currently.lua:1479
+#: desktop_modules/module_new_books.lua:360
+#: desktop_modules/module_reading_goals.lua:1072
+#: desktop_modules/module_recent.lua:561
+#: desktop_modules/module_tbr.lua:757
 msgid "Frame"
 msgstr ""
 
 #: sui_menu.lua:1272
-#: sui_menu.lua:4329
+#: sui_menu.lua:4330
 msgid "Framed"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:830
-#: desktop_modules/module_reading_stats.lua:835
+#: desktop_modules/module_reading_stats.lua:840
+#: desktop_modules/module_reading_stats.lua:845
 msgid "Freezes"
 msgstr ""
 
@@ -1474,7 +1495,7 @@ msgstr ""
 msgid "Fri"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:57
+#: desktop_modules/module_clock.lua:58
 msgid "Friday"
 msgstr ""
 
@@ -1495,8 +1516,8 @@ msgstr ""
 msgid "Gesture Only"
 msgstr ""
 
-#: sui_menu.lua:4282
-#: sui_menu.lua:4289
+#: sui_menu.lua:4283
+#: sui_menu.lua:4290
 msgid "Global Text Size"
 msgstr ""
 
@@ -1508,7 +1529,7 @@ msgstr ""
 msgid "Global custom quick actions  (%d/%d)"
 msgstr ""
 
-#: sui_menu.lua:4290
+#: sui_menu.lua:4291
 msgid "Global scale applied to all of KOReader's interface text — menus, dialogs, titles, and Simple UI. It does not change the book's reading font size, which has its own setting.\n100% is the default size. Useful when a chosen UI font (see UI Font above) renders smaller or larger than usual."
 msgstr ""
 
@@ -1520,26 +1541,38 @@ msgstr ""
 msgid "Go to Settings > Home Screen to edit your layout whenever you want."
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:832
-#: desktop_modules/module_reading_goals.lua:897
-#: desktop_modules/module_reading_goals.lua:911
+#: desktop_modules/module_reading_goals.lua:833
+#: desktop_modules/module_reading_goals.lua:898
+#: desktop_modules/module_reading_goals.lua:912
 msgid "Goals"
 msgstr ""
 
-#: sui_quickactions.lua:2094
-#: sui_quickactions.lua:2414
+#: fork/plugin_actions.lua:11
+msgid "GrimmLink: Sync Pending"
+msgstr ""
+
+#: fork/plugin_actions.lua:13
+msgid "GrimmLink: Sync Shelf"
+msgstr ""
+
+#: fork/plugin_actions.lua:12
+msgid "GrimmLink: Test Connection"
+msgstr ""
+
+#: sui_quickactions.lua:2100
+#: sui_quickactions.lua:2420
 msgid "Group"
 msgstr ""
 
-#: sui_menu.lua:2770
+#: sui_menu.lua:2771
 msgid "Group by Book Series"
 msgstr ""
 
-#: sui_quickactions.lua:2439
+#: sui_quickactions.lua:2445
 msgid "Group of Quick Actions"
 msgstr ""
 
-#: sui_quickactions.lua:2421
+#: sui_quickactions.lua:2427
 msgid "Group: select actions"
 msgstr ""
 
@@ -1555,35 +1588,35 @@ msgstr ""
 msgid "Height of the top status bar.\n100% is the default size."
 msgstr ""
 
+#: desktop_modules/module_collections.lua:932
 #: sui_menu.lua:472
 #: sui_menu.lua:531
-#: sui_menu.lua:2865
-#: sui_menu.lua:2872
-#: sui_menu.lua:2899
-#: sui_menu.lua:2939
-#: sui_menu.lua:2945
-#: sui_menu.lua:2956
-#: sui_menu.lua:2993
-#: sui_menu.lua:2999
-#: sui_menu.lua:3010
-#: sui_menu.lua:3231
-#: sui_menu.lua:3262
-#: desktop_modules/module_collections.lua:932
+#: sui_menu.lua:2866
+#: sui_menu.lua:2873
+#: sui_menu.lua:2900
+#: sui_menu.lua:2940
+#: sui_menu.lua:2946
+#: sui_menu.lua:2957
+#: sui_menu.lua:2994
+#: sui_menu.lua:3000
+#: sui_menu.lua:3011
+#: sui_menu.lua:3232
+#: sui_menu.lua:3263
 msgid "Hidden"
 msgstr ""
 
-#: sui_menu.lua:3436
+#: sui_menu.lua:3437
 msgid "Hide Folder Book Spine"
 msgstr ""
 
-#: sui_menu.lua:1939
-#: sui_quicksettings_bar.lua:1303
 #: desktop_modules/module_quick_actions.lua:387
 #: desktop_modules/module_quick_actions.lua:540
+#: sui_menu.lua:1939
+#: sui_quicksettings_bar.lua:1303
 msgid "Hide Label"
 msgstr ""
 
-#: sui_menu.lua:3430
+#: sui_menu.lua:3431
 msgid "Hide Selection Underline"
 msgstr ""
 
@@ -1600,27 +1633,33 @@ msgid "High-Quality Cover"
 msgstr ""
 
 #: sui_stats_windows.lua:1215
-#: sui_stats_windows.lua:3911
+#: sui_stats_windows.lua:3913
 msgid "Highlights"
 msgstr ""
 
-#: sui_quickactions.lua:434
-#: sui_quickactions.lua:639
-#: sui_quickactions.lua:1958
 #: sui_config.lua:119
+#: sui_quickactions.lua:434
+#: sui_quickactions.lua:641
+#: sui_quickactions.lua:1960
 msgid "History"
 msgstr ""
 
-#: sui_quickactions.lua:646
+#: sui_quickactions.lua:648
 msgid "History not available."
 msgstr ""
 
-#: sui_quickactions.lua:590
 #: sui_config.lua:117
+#: sui_quickactions.lua:592
 msgid "Home"
 msgstr ""
 
-#: sui_menu.lua:4522
+#: fork/library_router.lua:28
+#: sui_browsemeta.lua:654
+msgid "Home Folder"
+msgstr ""
+
+#: fork/library_router.lua:29
+#: sui_menu.lua:4523
 #: sui_patches.lua:843
 #: sui_patches.lua:870
 #: sui_settings_window.lua:251
@@ -1656,7 +1695,7 @@ msgstr ""
 msgid "Homescreen"
 msgstr ""
 
-#: sui_quickactions.lua:621
+#: sui_quickactions.lua:623
 msgid "Homescreen not available."
 msgstr ""
 
@@ -1664,20 +1703,20 @@ msgstr ""
 msgid "Horizontal space between the cover and the text.\n100% is the default spacing."
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:422
+#: desktop_modules/module_reading_goals.lua:423
 msgid "Hours per month:"
 msgstr ""
 
-#: sui_quickactions.lua:2119
-#: sui_quickactions.lua:2123
+#: sui_quickactions.lua:2125
+#: sui_quickactions.lua:2129
 msgid "Icon"
 msgstr ""
 
-#: sui_menu.lua:3661
+#: sui_menu.lua:3662
 msgid "Icon Packs"
 msgstr ""
 
-#: sui_menu.lua:3828
+#: sui_menu.lua:3829
 msgid "Icon Presets"
 msgstr ""
 
@@ -1686,12 +1725,12 @@ msgstr ""
 msgid "Icon Size"
 msgstr ""
 
-#: sui_quickactions.lua:2115
+#: sui_quickactions.lua:2121
 msgid "Icon: Default"
 msgstr ""
 
 #: sui_menu.lua:201
-#: sui_menu.lua:3565
+#: sui_menu.lua:3566
 msgid "Icons"
 msgstr ""
 
@@ -1707,16 +1746,16 @@ msgstr ""
 msgid "If you selected the Momentum Preset, long press the Reading Goal module to choose and set your reading goals."
 msgstr ""
 
-#: sui_menu.lua:4171
+#: sui_menu.lua:4172
 #: sui_presets.lua:1050
 msgid "Import preset"
 msgstr ""
 
-#: sui_menu.lua:3735
+#: sui_menu.lua:3736
 msgid "Install pack from ZIP"
 msgstr ""
 
-#: sui_menu.lua:3197
+#: sui_menu.lua:3198
 msgid "Intensity"
 msgstr ""
 
@@ -1733,7 +1772,7 @@ msgstr ""
 msgid "Invalid data"
 msgstr ""
 
-#: sui_quickactions.lua:1877
+#: sui_quickactions.lua:1879
 msgid "Invalid input. Please enter 1–6 hexadecimal digits (0–9, A–F)."
 msgstr ""
 
@@ -1746,36 +1785,36 @@ msgstr ""
 msgid "Invert in Night Mode"
 msgstr ""
 
-#: sui_menu.lua:853
-#: sui_menu.lua:858
-#: sui_menu.lua:947
-#: sui_menu.lua:1949
-#: sui_menu.lua:1954
-#: sui_menu.lua:1980
-#: desktop_modules/module_reading_stats.lua:613
-#: desktop_modules/module_reading_stats.lua:634
-#: desktop_modules/module_reading_stats.lua:656
 #: desktop_modules/module_coverdeck.lua:1337
 #: desktop_modules/module_coverdeck.lua:1377
 #: desktop_modules/module_coverdeck.lua:1391
 #: desktop_modules/module_currently.lua:1178
 #: desktop_modules/module_currently.lua:1183
 #: desktop_modules/module_currently.lua:1206
+#: desktop_modules/module_reading_stats.lua:623
+#: desktop_modules/module_reading_stats.lua:644
+#: desktop_modules/module_reading_stats.lua:666
+#: sui_menu.lua:853
+#: sui_menu.lua:858
+#: sui_menu.lua:947
+#: sui_menu.lua:1949
+#: sui_menu.lua:1954
+#: sui_menu.lua:1980
 msgid "Items"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:61
 #: sui_stats_windows.lua:2835
-#: desktop_modules/module_clock.lua:60
 msgid "January"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:62
 #: sui_stats_windows.lua:2836
-#: desktop_modules/module_clock.lua:61
 msgid "July"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:62
 #: sui_stats_windows.lua:2836
-#: desktop_modules/module_clock.lua:61
 msgid "June"
 msgstr ""
 
@@ -1787,8 +1826,8 @@ msgstr ""
 msgid "LAST 7 DAYS"
 msgstr ""
 
-#: sui_quicksettings_bar.lua:1292
 #: desktop_modules/module_quick_actions.lua:557
+#: sui_quicksettings_bar.lua:1292
 msgid "Label"
 msgstr ""
 
@@ -1809,23 +1848,27 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
+#: fork/library_router.lua:30
+msgid "Last Used"
+msgstr ""
+
 #: sui_menu.lua:436
 #: sui_menu.lua:843
 #: sui_menu.lua:1048
 #: sui_menu.lua:1109
 #: sui_menu.lua:1325
 #: sui_menu.lua:1751
-#: sui_menu.lua:3362
-#: sui_menu.lua:3385
-#: sui_menu.lua:3407
-#: sui_menu.lua:4304
-#: sui_menu.lua:4506
+#: sui_menu.lua:3363
+#: sui_menu.lua:3386
+#: sui_menu.lua:3408
+#: sui_menu.lua:4305
+#: sui_menu.lua:4507
 #: sui_quicksettings_bar.lua:1186
-#: sui_updater.lua:432
+#: sui_updater.lua:428
 msgid "Later"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:1049
+#: desktop_modules/module_reading_goals.lua:1050
 msgid "Layout"
 msgstr ""
 
@@ -1837,28 +1880,31 @@ msgstr ""
 msgid "Layout, wallpaper and behaviour"
 msgstr ""
 
+#: desktop_modules/module_action_list.lua:73
+#: desktop_modules/module_action_list.lua:591
+#: desktop_modules/module_clock.lua:117
+#: desktop_modules/module_clock.lua:859
+#: desktop_modules/module_quote.lua:127
+#: desktop_modules/module_quote.lua:1512
+#: desktop_modules/module_reading_stats.lua:66
+#: desktop_modules/module_reading_stats.lua:787
 #: sui_menu.lua:696
 #: sui_menu.lua:933
 #: sui_menu.lua:1437
 #: sui_menu.lua:1639
-#: desktop_modules/module_quote.lua:126
-#: desktop_modules/module_quote.lua:1511
-#: desktop_modules/module_action_list.lua:73
-#: desktop_modules/module_action_list.lua:591
-#: desktop_modules/module_reading_stats.lua:66
-#: desktop_modules/module_reading_stats.lua:777
-#: desktop_modules/module_clock.lua:115
-#: desktop_modules/module_clock.lua:856
 msgid "Left"
 msgstr ""
 
-#: sui_quickactions.lua:563
-#: sui_titlebar.lua:1078
+#: fork/library_router.lua:23
+#: sui_browsemeta.lua:935
+#: sui_browsemeta.lua:970
 #: sui_config.lua:116
 #: sui_config.lua:368
-#: sui_menu.lua:4526
+#: sui_menu.lua:4527
+#: sui_quickactions.lua:563
 #: sui_settings_window.lua:265
 #: sui_settings_window.lua:853
+#: sui_titlebar.lua:1089
 msgid "Library"
 msgstr ""
 
@@ -1871,19 +1917,19 @@ msgstr ""
 msgid "Library View"
 msgstr ""
 
-#: sui_menu.lua:2913
-#: sui_menu.lua:2925
-#: sui_menu.lua:2967
-#: sui_menu.lua:2979
-#: sui_menu.lua:3021
-#: sui_menu.lua:3033
-#: sui_menu.lua:3088
-#: sui_menu.lua:3100
-#: sui_menu.lua:3155
-#: sui_menu.lua:3167
-#: sui_menu.lua:3309
-#: sui_menu.lua:3314
 #: desktop_modules/module_collections.lua:966
+#: sui_menu.lua:2914
+#: sui_menu.lua:2926
+#: sui_menu.lua:2968
+#: sui_menu.lua:2980
+#: sui_menu.lua:3022
+#: sui_menu.lua:3034
+#: sui_menu.lua:3089
+#: sui_menu.lua:3101
+#: sui_menu.lua:3156
+#: sui_menu.lua:3168
+#: sui_menu.lua:3310
+#: sui_menu.lua:3315
 msgid "Light"
 msgstr ""
 
@@ -1895,7 +1941,7 @@ msgstr ""
 msgid "Lighten Wallpaper"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:761
+#: desktop_modules/module_reading_stats.lua:771
 msgid "List"
 msgstr ""
 
@@ -1922,25 +1968,25 @@ msgstr ""
 msgid "Make it yours"
 msgstr ""
 
-#: sui_menu.lua:3999
-#: sui_menu.lua:4073
-#: sui_menu.lua:4078
+#: sui_menu.lua:4000
+#: sui_menu.lua:4074
+#: sui_menu.lua:4079
 #: sui_presets.lua:875
 #: sui_presets.lua:951
 #: sui_presets.lua:956
 msgid "Manage presets"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:1042
+#: desktop_modules/module_reading_goals.lua:1043
 msgid "Manually Tracked Books"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:1030
+#: desktop_modules/module_reading_goals.lua:1031
 msgid "Manually Tracked Books  (%s)"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:61
 #: sui_stats_windows.lua:2835
-#: desktop_modules/module_clock.lua:60
 msgid "March"
 msgstr ""
 
@@ -1958,13 +2004,13 @@ msgstr ""
 msgid "Maximum slots reached."
 msgstr ""
 
+#: desktop_modules/module_clock.lua:62
 #: sui_stats_windows.lua:2836
-#: desktop_modules/module_clock.lua:61
 msgid "May"
 msgstr ""
 
-#: sui_titlebar.lua:102
-#: sui_titlebar.lua:107
+#: sui_titlebar.lua:109
+#: sui_titlebar.lua:114
 msgid "Menu"
 msgstr ""
 
@@ -1972,8 +2018,8 @@ msgstr ""
 msgid "Menu Button"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:222
-#: desktop_modules/module_clock.lua:304
+#: desktop_modules/module_clock.lua:224
+#: desktop_modules/module_clock.lua:306
 msgid "Midnight"
 msgstr ""
 
@@ -1989,7 +2035,7 @@ msgstr ""
 msgid "Minimum 2 tabs required. Select another tab first."
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:440
+#: desktop_modules/module_reading_goals.lua:441
 msgid "Minutes per day:"
 msgstr ""
 
@@ -2005,7 +2051,7 @@ msgstr ""
 msgid "Module Settings"
 msgstr ""
 
-#: sui_menu.lua:3665
+#: sui_menu.lua:3666
 msgid "Module unavailable"
 msgstr ""
 
@@ -2018,7 +2064,7 @@ msgstr ""
 msgid "Modules  (%d)"
 msgstr ""
 
-#: sui_homescreen.lua:2496
+#: sui_homescreen.lua:2505
 msgid "Modules exceed the visible area.\nMove some to another page or adjust the scale."
 msgstr ""
 
@@ -2030,22 +2076,22 @@ msgstr ""
 msgid "Mon"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:56
+#: desktop_modules/module_clock.lua:57
 msgid "Monday"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:855
-#: desktop_modules/module_reading_goals.lua:902
-#: desktop_modules/module_reading_goals.lua:939
-#: desktop_modules/module_reading_goals.lua:970
+#: desktop_modules/module_reading_goals.lua:856
+#: desktop_modules/module_reading_goals.lua:903
+#: desktop_modules/module_reading_goals.lua:940
+#: desktop_modules/module_reading_goals.lua:971
 msgid "Monthly Goal"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:421
+#: desktop_modules/module_reading_goals.lua:422
 msgid "Monthly Reading Goal"
 msgstr ""
 
-#: main.lua:1059
+#: main.lua:1063
 msgid "More by %s (%d)"
 msgstr ""
 
@@ -2053,9 +2099,9 @@ msgstr ""
 msgid "Move down"
 msgstr ""
 
-#: sui_window.lua:2612
 #: sui_settings_window.lua:487
 #: sui_settings_window.lua:523
+#: sui_window.lua:2612
 msgid "Move to page"
 msgstr ""
 
@@ -2067,7 +2113,7 @@ msgstr ""
 msgid "My Action"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1360
+#: desktop_modules/module_quote.lua:1361
 msgid "My Highlights"
 msgstr ""
 
@@ -2076,14 +2122,14 @@ msgstr ""
 msgid "My Presets"
 msgstr ""
 
-#: sui_quickactions.lua:2202
+#: sui_quickactions.lua:2208
 msgid "Name"
 msgstr ""
 
 #: sui_foldercovers.lua:298
-#: sui_menu.lua:3049
-#: sui_menu.lua:3058
-#: sui_menu.lua:3070
+#: sui_menu.lua:3050
+#: sui_menu.lua:3059
+#: sui_menu.lua:3071
 msgid "Native"
 msgstr ""
 
@@ -2116,11 +2162,11 @@ msgstr ""
 msgid "Navpager: Previous"
 msgstr ""
 
-#: sui_quickactions.lua:1839
+#: sui_quickactions.lua:1841
 msgid "Nerd Font Icon"
 msgstr ""
 
-#: sui_quickactions.lua:1910
+#: sui_quickactions.lua:1912
 msgid "Nerd Font symbol…"
 msgstr ""
 
@@ -2132,13 +2178,13 @@ msgstr ""
 msgid "Never"
 msgstr ""
 
+#: desktop_modules/module_new_books.lua:216
 #: sui_foldercovers.lua:2436
 #: sui_foldercovers.lua:3115
-#: desktop_modules/module_new_books.lua:216
 msgid "New"
 msgstr ""
 
-#: sui_menu.lua:3112
+#: sui_menu.lua:3113
 msgid "New Book"
 msgstr ""
 
@@ -2149,12 +2195,12 @@ msgstr ""
 msgid "New Books"
 msgstr ""
 
-#: sui_quickactions.lua:2083
+#: sui_quickactions.lua:2089
 msgid "New Quick Action"
 msgstr ""
 
+#: sui_browsemeta.lua:1150
 #: sui_foldercovers.lua:743
-#: sui_browsemeta.lua:1081
 msgid "New collection name"
 msgstr ""
 
@@ -2162,18 +2208,18 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: sui_quickactions.lua:792
 #: sui_config.lua:127
+#: sui_quickactions.lua:794
 msgid "Night Mode"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:200
-#: desktop_modules/module_clock.lua:248
+#: desktop_modules/module_clock.lua:202
+#: desktop_modules/module_clock.lua:250
 msgid "Nine"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:210
-#: desktop_modules/module_clock.lua:252
+#: desktop_modules/module_clock.lua:212
+#: desktop_modules/module_clock.lua:254
 msgid "Nineteen"
 msgstr ""
 
@@ -2181,12 +2227,12 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1417
-#: desktop_modules/module_quote.lua:1466
+#: desktop_modules/module_quote.lua:1418
+#: desktop_modules/module_quote.lua:1467
 msgid "No .lua files found in sui_quotes/"
 msgstr ""
 
-#: sui_menu.lua:3753
+#: sui_menu.lua:3754
 msgid "No .zip files found.\nPlace .zip files in:\n%1"
 msgstr ""
 
@@ -2195,11 +2241,11 @@ msgstr ""
 msgid "No actions active yet."
 msgstr ""
 
-#: sui_quickactions.lua:1447
-#: sui_settings_window.lua:453
 #: desktop_modules/module_action_list.lua:108
 #: desktop_modules/module_action_list.lua:135
 #: desktop_modules/module_quick_actions.lua:90
+#: sui_quickactions.lua:1449
+#: sui_settings_window.lua:453
 msgid "No actions configured"
 msgstr ""
 
@@ -2213,7 +2259,7 @@ msgstr ""
 msgid "No actions configured.\nGo to Bars → Quick Settings Bar."
 msgstr ""
 
-#: sui_quickactions.lua:672
+#: sui_quickactions.lua:674
 msgid "No book in history."
 msgstr ""
 
@@ -2230,7 +2276,7 @@ msgstr ""
 msgid "No books found in this series."
 msgstr ""
 
-#: sui_browsemeta.lua:1150
+#: sui_browsemeta.lua:1219
 msgid "No books found."
 msgstr ""
 
@@ -2260,11 +2306,11 @@ msgstr ""
 msgid "No collections selected  —  long press to configure"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:878
+#: desktop_modules/module_quote.lua:879
 msgid "No custom quotes found. Add a .lua file to the plugin's sui_quotes/ folder and select it in Settings."
 msgstr ""
 
-#: sui_updater.lua:481
+#: sui_updater.lua:477
 msgid "No download file found.\n\nOpen the releases page?"
 msgstr ""
 
@@ -2277,7 +2323,7 @@ msgstr ""
 msgid "No filepath."
 msgstr ""
 
-#: sui_quickactions.lua:2804
+#: sui_quickactions.lua:2825
 msgid "No folder, collection or plugin configured.\nGo to Simple UI → Settings → Quick Actions to set one."
 msgstr ""
 
@@ -2285,11 +2331,11 @@ msgstr ""
 msgid "No fonts found."
 msgstr ""
 
-#: desktop_modules/module_quote.lua:950
+#: desktop_modules/module_quote.lua:951
 msgid "No highlights found. Open a book and highlight some passages."
 msgstr ""
 
-#: sui_quickactions.lua:1923
+#: sui_quickactions.lua:1925
 msgid "No icons found in:"
 msgstr ""
 
@@ -2298,6 +2344,22 @@ msgstr ""
 msgid "No items available."
 msgstr ""
 
+#: desktop_modules/module_action_list.lua:478
+#: desktop_modules/module_action_list.lua:503
+#: desktop_modules/module_collections.lua:818
+#: desktop_modules/module_collections.lua:843
+#: desktop_modules/module_coverdeck.lua:1385
+#: desktop_modules/module_coverdeck.lua:1393
+#: desktop_modules/module_currently.lua:1200
+#: desktop_modules/module_currently.lua:1284
+#: desktop_modules/module_currently.lua:1416
+#: desktop_modules/module_currently.lua:1459
+#: desktop_modules/module_quick_actions.lua:405
+#: desktop_modules/module_quick_actions.lua:430
+#: desktop_modules/module_reading_goals.lua:906
+#: desktop_modules/module_reading_goals.lua:913
+#: desktop_modules/module_reading_stats.lua:647
+#: desktop_modules/module_reading_stats.lua:668
 #: sui_menu.lua:871
 #: sui_menu.lua:949
 #: sui_menu.lua:1135
@@ -2307,22 +2369,6 @@ msgstr ""
 #: sui_menu.lua:1957
 #: sui_menu.lua:1982
 #: sui_window.lua:2821
-#: desktop_modules/module_collections.lua:818
-#: desktop_modules/module_collections.lua:843
-#: desktop_modules/module_action_list.lua:478
-#: desktop_modules/module_action_list.lua:503
-#: desktop_modules/module_reading_stats.lua:637
-#: desktop_modules/module_reading_stats.lua:658
-#: desktop_modules/module_reading_goals.lua:905
-#: desktop_modules/module_reading_goals.lua:912
-#: desktop_modules/module_coverdeck.lua:1385
-#: desktop_modules/module_coverdeck.lua:1393
-#: desktop_modules/module_currently.lua:1200
-#: desktop_modules/module_currently.lua:1284
-#: desktop_modules/module_currently.lua:1416
-#: desktop_modules/module_currently.lua:1459
-#: desktop_modules/module_quick_actions.lua:405
-#: desktop_modules/module_quick_actions.lua:430
 msgid "No items selected."
 msgstr ""
 
@@ -2335,35 +2381,35 @@ msgstr ""
 msgid "No other pages available."
 msgstr ""
 
-#: sui_menu.lua:3789
+#: sui_menu.lua:3790
 msgid "No packs found."
 msgstr ""
 
-#: sui_quickactions.lua:2297
+#: sui_quickactions.lua:2303
 msgid "No plugins found."
 msgstr ""
 
-#: sui_menu.lua:4179
+#: sui_menu.lua:4180
 #: sui_presets.lua:1057
 msgid "No preset files found.\nPlace .lua files in:\n%1"
 msgstr ""
 
-#: sui_menu.lua:4155
+#: sui_menu.lua:4156
 #: sui_presets.lua:1034
 msgid "No presets found."
 msgstr ""
 
-#: desktop_modules/module_quote.lua:912
+#: desktop_modules/module_quote.lua:913
 msgid "No quotes found."
 msgstr ""
 
-#: sui_quickactions.lua:3125
+#: sui_quickactions.lua:3146
 msgid "No recent books."
 msgstr ""
 
 #: sui_stats_windows.lua:168
 #: sui_stats_windows.lua:203
-#: sui_stats_windows.lua:3591
+#: sui_stats_windows.lua:3593
 msgid "No statistics found for this book."
 msgstr ""
 
@@ -2371,15 +2417,15 @@ msgstr ""
 msgid "No statistics selected."
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:368
+#: desktop_modules/module_reading_stats.lua:378
 msgid "No stats selected"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:367
+#: desktop_modules/module_reading_stats.lua:377
 msgid "No stats selected  —  long press to configure"
 msgstr ""
 
-#: sui_quickactions.lua:2323
+#: sui_quickactions.lua:2329
 msgid "No system actions found."
 msgstr ""
 
@@ -2387,92 +2433,92 @@ msgstr ""
 msgid "No wallpapers found."
 msgstr ""
 
-#: sui_quickactions.lua:2195
 #: sui_foldercovers.lua:303
-#: sui_menu.lua:3050
-#: sui_menu.lua:3059
-#: sui_menu.lua:3077
-#: sui_menu.lua:3117
-#: sui_menu.lua:3126
-#: sui_menu.lua:3144
+#: sui_menu.lua:3051
+#: sui_menu.lua:3060
+#: sui_menu.lua:3078
+#: sui_menu.lua:3118
+#: sui_menu.lua:3127
+#: sui_menu.lua:3145
+#: sui_quickactions.lua:2201
 msgid "None"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:223
-#: desktop_modules/module_clock.lua:307
+#: desktop_modules/module_clock.lua:225
+#: desktop_modules/module_clock.lua:309
 msgid "Noon"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:953
-#: desktop_modules/module_reading_goals.lua:968
-#: desktop_modules/module_reading_goals.lua:983
+#: desktop_modules/module_reading_goals.lua:954
+#: desktop_modules/module_reading_goals.lua:969
+#: desktop_modules/module_reading_goals.lua:984
 msgid "Not set"
 msgstr ""
 
 #: sui_stats_windows.lua:1216
-#: sui_stats_windows.lua:3912
+#: sui_stats_windows.lua:3914
 msgid "Notes"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:63
 #: sui_stats_windows.lua:2837
-#: desktop_modules/module_clock.lua:62
 msgid "November"
 msgstr ""
 
-#: sui_menu.lua:2863
+#: sui_menu.lua:2864
 msgid "Number of Books in Folder"
 msgstr ""
 
-#: sui_menu.lua:2937
+#: sui_menu.lua:2938
 msgid "Number of Pages"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:226
-#: desktop_modules/module_clock.lua:325
+#: desktop_modules/module_clock.lua:228
+#: desktop_modules/module_clock.lua:327
 msgid "O'Clock"
 msgstr ""
 
-#: sui_quickactions.lua:1852
+#: sui_quickactions.lua:1854
 msgid "OK"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:63
 #: sui_stats_windows.lua:2837
-#: desktop_modules/module_clock.lua:62
 msgid "October"
 msgstr ""
 
-#: sui_quickactions.lua:1544
-#: sui_quickactions.lua:2536
 #: sui_menu.lua:1401
 #: sui_menu.lua:1606
-#: sui_menu.lua:3183
-#: sui_menu.lua:3348
-#: sui_menu.lua:4488
+#: sui_menu.lua:3184
+#: sui_menu.lua:3349
+#: sui_menu.lua:4489
+#: sui_quickactions.lua:1546
+#: sui_quickactions.lua:2542
 msgid "Off"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:227
-#: desktop_modules/module_clock.lua:270
+#: desktop_modules/module_clock.lua:229
+#: desktop_modules/module_clock.lua:272
 msgid "Oh"
 msgstr ""
 
-#: sui_quickactions.lua:1543
-#: sui_quickactions.lua:2535
 #: sui_menu.lua:1401
 #: sui_menu.lua:1606
-#: sui_menu.lua:4488
+#: sui_menu.lua:4489
+#: sui_quickactions.lua:1545
+#: sui_quickactions.lua:2541
 msgid "On"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:192
-#: desktop_modules/module_clock.lua:246
+#: desktop_modules/module_clock.lua:194
+#: desktop_modules/module_clock.lua:248
 msgid "One"
 msgstr ""
 
-#: sui_quickactions.lua:3080
+#: desktop_modules/module_quote.lua:1254
 #: sui_homescreen.lua:738
+#: sui_quickactions.lua:3101
 #: sui_stats_windows.lua:770
-#: desktop_modules/module_quote.lua:1253
 msgid "Open"
 msgstr ""
 
@@ -2480,14 +2526,14 @@ msgstr ""
 msgid "Open a book to get started"
 msgstr ""
 
-#: sui_updater.lua:482
+#: sui_updater.lua:478
 msgid "Open in browser"
 msgstr ""
 
-#: sui_quickactions.lua:3079
+#: desktop_modules/module_quote.lua:1253
 #: sui_homescreen.lua:737
+#: sui_quickactions.lua:3100
 #: sui_stats_windows.lua:768
-#: desktop_modules/module_quote.lua:1252
 msgid "Open this file?"
 msgstr ""
 
@@ -2495,13 +2541,13 @@ msgstr ""
 msgid "Overflow Warning"
 msgstr ""
 
-#: sui_menu.lua:2827
+#: sui_menu.lua:2828
 msgid "Overlays"
 msgstr ""
 
-#: sui_menu.lua:3981
-#: sui_menu.lua:4010
-#: sui_menu.lua:4139
+#: sui_menu.lua:3982
+#: sui_menu.lua:4011
+#: sui_menu.lua:4140
 #: sui_presets.lua:856
 #: sui_presets.lua:886
 #: sui_presets.lua:1018
@@ -2513,16 +2559,16 @@ msgstr ""
 msgid "Overwrite preset \"%s\" with the current homescreen settings?"
 msgstr ""
 
-#: sui_menu.lua:4009
-#: sui_menu.lua:4138
+#: sui_menu.lua:4010
+#: sui_menu.lua:4139
 msgid "Overwrite preset \"%s\" with the current icon settings?"
 msgstr ""
 
-#: sui_menu.lua:3805
+#: sui_menu.lua:3806
 msgid "Pack \"%s\" applied.\n%d icons replaced."
 msgstr ""
 
-#: sui_menu.lua:3766
+#: sui_menu.lua:3767
 msgid "Pack \"%s\" installed.\nYou can now apply it from the list."
 msgstr ""
 
@@ -2530,7 +2576,7 @@ msgstr ""
 msgid "Pack folder not accessible: "
 msgstr ""
 
-#: sui_homescreen.lua:1793
+#: sui_homescreen.lua:1802
 #: sui_patches.lua:1924
 #: sui_patches.lua:2430
 #: sui_window.lua:1293
@@ -2550,7 +2596,7 @@ msgid "Page 1 (Home)"
 msgstr ""
 
 #: sui_stats_windows.lua:952
-#: sui_stats_windows.lua:3677
+#: sui_stats_windows.lua:3679
 msgid "Pages"
 msgstr ""
 
@@ -2598,7 +2644,7 @@ msgstr ""
 msgid "Pagination: Previous Page"
 msgstr ""
 
-#: sui_quickactions.lua:2251
+#: sui_quickactions.lua:2257
 msgid "Path chooser not available."
 msgstr ""
 
@@ -2614,7 +2660,7 @@ msgstr ""
 msgid "Percentage Text"
 msgstr ""
 
-#: desktop_modules/module_recent.lua:581
+#: desktop_modules/module_recent.lua:599
 msgid "Percentage overlay on cover"
 msgstr ""
 
@@ -2624,24 +2670,24 @@ msgstr ""
 msgid "Percentage read"
 msgstr ""
 
-#: desktop_modules/module_recent.lua:571
+#: desktop_modules/module_recent.lua:589
 msgid "Percentage text"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:404
+#: desktop_modules/module_reading_goals.lua:405
 msgid "Physical Books — %s"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:405
+#: desktop_modules/module_reading_goals.lua:406
 msgid "Physical books read this year:"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1442
-#: desktop_modules/module_quote.lua:1491
+#: desktop_modules/module_quote.lua:1443
+#: desktop_modules/module_quote.lua:1492
 msgid "Place .lua files in the plugin's sui_quotes/ folder"
 msgstr ""
 
-#: sui_menu.lua:3790
+#: sui_menu.lua:3791
 msgid "Place a folder or .zip in:"
 msgstr ""
 
@@ -2653,7 +2699,7 @@ msgstr ""
 msgid "Place your files in koreader/settings/simpleui/sui_wallpapers or sui_icons."
 msgstr ""
 
-#: sui_menu.lua:3446
+#: sui_menu.lua:3447
 msgid "Placeholder Cover for Bookless Folders"
 msgstr ""
 
@@ -2661,35 +2707,39 @@ msgstr ""
 msgid "Please enter a date in YYYY-MM-DD format."
 msgstr ""
 
-#: sui_menu.lua:3960
+#: sui_menu.lua:3961
 #: sui_presets.lua:830
 msgid "Please enter a name for the preset."
 msgstr ""
 
-#: sui_quickactions.lua:2222
+#: sui_quickactions.lua:2228
 msgid "Please select an action."
 msgstr ""
 
-#: sui_quickactions.lua:2316
-#: sui_quickactions.lua:2435
+#: sui_quickactions.lua:2322
+#: sui_quickactions.lua:2441
 msgid "Plugin"
 msgstr ""
 
-#: sui_quickactions.lua:2789
+#: sui_quickactions.lua:2766
+msgid "Plugin action error: %s"
+msgstr ""
+
+#: sui_quickactions.lua:2810
 msgid "Plugin error: %s"
 msgstr ""
 
-#: sui_quickactions.lua:2791
+#: sui_quickactions.lua:2812
 msgid "Plugin not available: %s"
 msgstr ""
 
-#: sui_menu.lua:2870
-#: sui_menu.lua:3274
+#: sui_menu.lua:2871
+#: sui_menu.lua:3275
 msgid "Position"
 msgstr ""
 
-#: sui_quickactions.lua:822
 #: sui_config.lua:129
+#: sui_quickactions.lua:824
 msgid "Power"
 msgstr ""
 
@@ -2701,35 +2751,35 @@ msgstr ""
 msgid "Preserve Deleted Books in Statistics"
 msgstr ""
 
-#: sui_menu.lua:4191
+#: sui_menu.lua:4192
 #: sui_presets.lua:1071
 msgid "Preset \"%s\" imported."
 msgstr ""
 
-#: sui_menu.lua:3920
+#: sui_menu.lua:3921
 #: sui_presets.lua:712
 #: sui_presets.lua:790
 msgid "Preset \"%s\" not found."
 msgstr ""
 
-#: sui_menu.lua:3970
+#: sui_menu.lua:3971
 #: sui_presets.lua:847
 msgid "Preset \"%s\" saved."
 msgstr ""
 
-#: sui_menu.lua:4016
-#: sui_menu.lua:4145
+#: sui_menu.lua:4017
+#: sui_menu.lua:4146
 #: sui_presets.lua:892
 #: sui_presets.lua:1024
 msgid "Preset \"%s\" updated."
 msgstr ""
 
-#: sui_menu.lua:4227
+#: sui_menu.lua:4228
 #: sui_presets.lua:1104
 msgid "Preset exported to:\n%s"
 msgstr ""
 
-#: sui_menu.lua:3945
+#: sui_menu.lua:3946
 #: sui_presets.lua:815
 msgid "Preset name"
 msgstr ""
@@ -2756,7 +2806,7 @@ msgstr ""
 msgid "Prev"
 msgstr ""
 
-#: sui_menu.lua:3045
+#: sui_menu.lua:3046
 msgid "Progress"
 msgstr ""
 
@@ -2764,13 +2814,13 @@ msgstr ""
 msgid "Progress Bar"
 msgstr ""
 
-#: sui_menu.lua:4315
+#: sui_menu.lua:4316
 msgid "Progress Bar Type"
 msgstr ""
 
-#: desktop_modules/module_recent.lua:561
 #: desktop_modules/module_coverdeck.lua:92
 #: desktop_modules/module_currently.lua:248
+#: desktop_modules/module_recent.lua:579
 msgid "Progress bar"
 msgstr ""
 
@@ -2778,14 +2828,6 @@ msgstr ""
 msgid "Progress bar style"
 msgstr ""
 
-#: sui_quickactions.lua:1445
-#: sui_quickactions.lua:3023
-#: sui_menu.lua:2130
-#: sui_menu.lua:4543
-#: sui_quicksettings_bar.lua:1196
-#: sui_quicksettings_bar.lua:1201
-#: sui_quicksettings_bar.lua:1222
-#: sui_settings_window.lua:279
 #: desktop_modules/module_action_list.lua:470
 #: desktop_modules/module_action_list.lua:475
 #: desktop_modules/module_action_list.lua:501
@@ -2793,26 +2835,34 @@ msgstr ""
 #: desktop_modules/module_quick_actions.lua:402
 #: desktop_modules/module_quick_actions.lua:428
 #: desktop_modules/module_quick_actions.lua:539
+#: sui_menu.lua:2130
+#: sui_menu.lua:4544
+#: sui_quickactions.lua:1447
+#: sui_quickactions.lua:3044
+#: sui_quicksettings_bar.lua:1196
+#: sui_quicksettings_bar.lua:1201
+#: sui_quicksettings_bar.lua:1222
+#: sui_settings_window.lua:279
 msgid "Quick Actions"
 msgstr ""
 
-#: sui_menu.lua:4547
+#: sui_menu.lua:4548
 msgid "Quick Actions  (%d/%d — %d left)"
 msgstr ""
 
-#: sui_menu.lua:4545
+#: sui_menu.lua:4546
 msgid "Quick Actions  (%d/%d — at limit)"
 msgstr ""
 
-#: sui_quickactions.lua:1690
-#: sui_menu.lua:3639
+#: sui_menu.lua:3640
+#: sui_quickactions.lua:1692
 msgid "Quick Actions Icons"
 msgstr ""
 
-#: sui_menu.lua:1882
 #: desktop_modules/module_quick_actions.lua:251
 #: desktop_modules/module_quick_actions.lua:301
 #: desktop_modules/module_quick_actions.lua:654
+#: sui_menu.lua:1882
 msgid "Quick Actions Row"
 msgstr ""
 
@@ -2834,12 +2884,12 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
+#: desktop_modules/module_quote.lua:1068
 #: sui_presets.lua:172
-#: desktop_modules/module_quote.lua:1067
 msgid "Quote of the Day"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1382
+#: desktop_modules/module_quote.lua:1383
 msgid "Quotes + My Highlights"
 msgstr ""
 
@@ -2847,16 +2897,16 @@ msgstr ""
 msgid "RAM Usage"
 msgstr ""
 
-#: sui_quickactions.lua:678
 #: sui_config.lua:122
+#: sui_quickactions.lua:680
 msgid "Random"
 msgstr ""
 
-#: sui_presets.lua:207
-#: desktop_modules/module_reading_goals.lua:540
 #: desktop_modules/module_reading_goals.lua:541
-#: desktop_modules/module_reading_goals.lua:567
-#: desktop_modules/module_reading_goals.lua:1069
+#: desktop_modules/module_reading_goals.lua:542
+#: desktop_modules/module_reading_goals.lua:568
+#: desktop_modules/module_reading_goals.lua:1070
+#: sui_presets.lua:207
 msgid "Reading Goals"
 msgstr ""
 
@@ -2864,13 +2914,13 @@ msgstr ""
 msgid "Reading Insights"
 msgstr ""
 
-#: sui_presets.lua:207
 #: desktop_modules/module_reading_stats.lua:294
+#: sui_presets.lua:207
 msgid "Reading Stats"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:831
-#: desktop_modules/module_reading_stats.lua:845
+#: desktop_modules/module_reading_stats.lua:841
+#: desktop_modules/module_reading_stats.lua:855
 msgid "Real streak only"
 msgstr ""
 
@@ -2878,21 +2928,21 @@ msgstr ""
 msgid "Reboot"
 msgstr ""
 
-#: sui_quickactions.lua:651
-#: sui_quickactions.lua:3186
 #: sui_config.lua:120
+#: sui_quickactions.lua:653
+#: sui_quickactions.lua:3207
 msgid "Recent"
 msgstr ""
 
+#: desktop_modules/module_coverdeck.lua:1163
+#: desktop_modules/module_coverdeck.lua:1178
+#: desktop_modules/module_recent.lua:80
+#: desktop_modules/module_recent.lua:81
+#: desktop_modules/module_recent.lua:92
+#: desktop_modules/module_recent.lua:559
 #: sui_presets.lua:137
 #: sui_presets.lua:172
 #: sui_presets.lua:230
-#: desktop_modules/module_recent.lua:69
-#: desktop_modules/module_recent.lua:70
-#: desktop_modules/module_recent.lua:81
-#: desktop_modules/module_recent.lua:541
-#: desktop_modules/module_coverdeck.lua:1163
-#: desktop_modules/module_coverdeck.lua:1178
 msgid "Recent Books"
 msgstr ""
 
@@ -2900,19 +2950,19 @@ msgstr ""
 msgid "Remove from To Be Read"
 msgstr ""
 
-#: sui_menu.lua:4022
-#: sui_menu.lua:4029
-#: sui_menu.lua:4114
-#: sui_window.lua:1787
-#: sui_window.lua:2624
+#: sui_menu.lua:4023
+#: sui_menu.lua:4030
+#: sui_menu.lua:4115
 #: sui_presets.lua:898
 #: sui_presets.lua:905
 #: sui_presets.lua:991
+#: sui_window.lua:1787
+#: sui_window.lua:2624
 msgid "Rename"
 msgstr ""
 
-#: sui_menu.lua:4025
-#: sui_menu.lua:4110
+#: sui_menu.lua:4026
+#: sui_menu.lua:4111
 #: sui_presets.lua:901
 #: sui_presets.lua:987
 msgid "Rename \"%s\""
@@ -2926,19 +2976,19 @@ msgstr ""
 msgid "Replaces the pagination bar with Prev/Next arrows at the edges of the bottom bar.\nThe arrows dim when there is no previous or next page.\nWith navpager active, as few as 1 tab and at most 4 tabs can be configured."
 msgstr ""
 
-#: sui_quickactions.lua:1698
 #: sui_menu.lua:2473
+#: sui_quickactions.lua:1700
 #: sui_stats_windows.lua:649
 #: sui_style.lua:1400
 msgid "Reset"
 msgstr ""
 
-#: sui_quickactions.lua:1692
+#: sui_quickactions.lua:1694
 #: sui_style.lua:1394
 msgid "Reset All"
 msgstr ""
 
-#: sui_quickactions.lua:2462
+#: sui_quickactions.lua:2468
 msgid "Reset All Quick Action Icons"
 msgstr ""
 
@@ -2950,7 +3000,7 @@ msgstr ""
 msgid "Reset All Theme Colors"
 msgstr ""
 
-#: sui_quickactions.lua:1697
+#: sui_quickactions.lua:1699
 msgid "Reset all Quick Actions icons to default?"
 msgstr ""
 
@@ -2966,21 +3016,21 @@ msgstr ""
 msgid "Reset to Default Scale"
 msgstr ""
 
-#: sui_quickactions.lua:489
 #: sui_menu.lua:436
 #: sui_menu.lua:843
 #: sui_menu.lua:1047
 #: sui_menu.lua:1109
 #: sui_menu.lua:1324
 #: sui_menu.lua:1750
-#: sui_menu.lua:3362
-#: sui_menu.lua:3385
-#: sui_menu.lua:3407
-#: sui_menu.lua:4303
-#: sui_menu.lua:4506
+#: sui_menu.lua:3363
+#: sui_menu.lua:3386
+#: sui_menu.lua:3408
+#: sui_menu.lua:4304
+#: sui_menu.lua:4507
+#: sui_quickactions.lua:489
 #: sui_quicksettings_bar.lua:1186
+#: sui_updater.lua:427
 #: sui_window.lua:2016
-#: sui_updater.lua:431
 msgid "Restart"
 msgstr ""
 
@@ -2997,34 +3047,34 @@ msgstr ""
 msgid "Return to Home Screen on Wakeup"
 msgstr ""
 
-#: sui_menu.lua:3116
-#: sui_menu.lua:3125
-#: sui_menu.lua:3137
+#: sui_menu.lua:3117
+#: sui_menu.lua:3126
+#: sui_menu.lua:3138
 msgid "Ribbon"
 msgstr ""
 
+#: desktop_modules/module_action_list.lua:74
+#: desktop_modules/module_action_list.lua:603
+#: desktop_modules/module_clock.lua:118
+#: desktop_modules/module_clock.lua:873
+#: desktop_modules/module_quote.lua:128
+#: desktop_modules/module_quote.lua:1524
+#: desktop_modules/module_reading_stats.lua:67
+#: desktop_modules/module_reading_stats.lua:807
 #: sui_menu.lua:708
 #: sui_menu.lua:941
 #: sui_menu.lua:1445
 #: sui_menu.lua:1645
-#: desktop_modules/module_quote.lua:127
-#: desktop_modules/module_quote.lua:1523
-#: desktop_modules/module_action_list.lua:74
-#: desktop_modules/module_action_list.lua:603
-#: desktop_modules/module_reading_stats.lua:67
-#: desktop_modules/module_reading_stats.lua:797
-#: desktop_modules/module_clock.lua:116
-#: desktop_modules/module_clock.lua:870
 msgid "Right"
 msgstr ""
 
-#: sui_quicksettings_bar.lua:1318
 #: desktop_modules/module_quick_actions.lua:575
+#: sui_quicksettings_bar.lua:1318
 msgid "Round"
 msgstr ""
 
-#: sui_quicksettings_bar.lua:1328
 #: desktop_modules/module_quick_actions.lua:585
+#: sui_quicksettings_bar.lua:1328
 msgid "Rounded Square"
 msgstr ""
 
@@ -3032,27 +3082,27 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:57
+#: desktop_modules/module_clock.lua:58
 msgid "Saturday"
 msgstr ""
 
-#: sui_quickactions.lua:2219
-#: sui_menu.lua:3953
-#: sui_stats_windows.lua:658
+#: desktop_modules/module_reading_goals.lua:392
+#: desktop_modules/module_reading_goals.lua:408
+#: desktop_modules/module_reading_goals.lua:425
+#: desktop_modules/module_reading_goals.lua:443
+#: sui_menu.lua:3954
 #: sui_presets.lua:823
-#: desktop_modules/module_reading_goals.lua:391
-#: desktop_modules/module_reading_goals.lua:407
-#: desktop_modules/module_reading_goals.lua:424
-#: desktop_modules/module_reading_goals.lua:442
+#: sui_quickactions.lua:2225
+#: sui_stats_windows.lua:658
 msgid "Save"
 msgstr ""
 
-#: sui_menu.lua:3938
+#: sui_menu.lua:3939
 #: sui_presets.lua:808
 msgid "Save as new preset"
 msgstr ""
 
-#: sui_menu.lua:3943
+#: sui_menu.lua:3944
 msgid "Save icon preset"
 msgstr ""
 
@@ -3060,31 +3110,31 @@ msgstr ""
 msgid "Save preset"
 msgstr ""
 
-#: sui_menu.lua:2385
-#: desktop_modules/module_quote.lua:1302
-#: desktop_modules/module_quote.lua:1306
-#: desktop_modules/module_collections.lua:657
-#: desktop_modules/module_collections.lua:659
 #: desktop_modules/module_action_list.lua:560
 #: desktop_modules/module_action_list.lua:562
-#: desktop_modules/module_recent.lua:501
-#: desktop_modules/module_recent.lua:503
-#: desktop_modules/module_tbr.lua:533
-#: desktop_modules/module_tbr.lua:535
-#: desktop_modules/module_reading_stats.lua:572
-#: desktop_modules/module_reading_stats.lua:574
-#: desktop_modules/module_reading_goals.lua:814
-#: desktop_modules/module_reading_goals.lua:816
-#: desktop_modules/module_clock.lua:787
-#: desktop_modules/module_clock.lua:789
+#: desktop_modules/module_clock.lua:790
+#: desktop_modules/module_clock.lua:792
+#: desktop_modules/module_collections.lua:657
+#: desktop_modules/module_collections.lua:659
 #: desktop_modules/module_coverdeck.lua:1088
 #: desktop_modules/module_coverdeck.lua:1090
-#: desktop_modules/module_new_books.lua:325
-#: desktop_modules/module_new_books.lua:327
 #: desktop_modules/module_currently.lua:997
 #: desktop_modules/module_currently.lua:999
+#: desktop_modules/module_new_books.lua:325
+#: desktop_modules/module_new_books.lua:327
 #: desktop_modules/module_quick_actions.lua:545
 #: desktop_modules/module_quick_actions.lua:547
+#: desktop_modules/module_quote.lua:1303
+#: desktop_modules/module_quote.lua:1307
+#: desktop_modules/module_reading_goals.lua:815
+#: desktop_modules/module_reading_goals.lua:817
+#: desktop_modules/module_reading_stats.lua:582
+#: desktop_modules/module_reading_stats.lua:584
+#: desktop_modules/module_recent.lua:519
+#: desktop_modules/module_recent.lua:521
+#: desktop_modules/module_tbr.lua:533
+#: desktop_modules/module_tbr.lua:535
+#: sui_menu.lua:2385
 msgid "Scale"
 msgstr ""
 
@@ -3112,27 +3162,27 @@ msgstr ""
 msgid "Scale for the cover thumbnails only.\n100% is the default size."
 msgstr ""
 
-#: desktop_modules/module_recent.lua:518
-#: desktop_modules/module_tbr.lua:749
 #: desktop_modules/module_new_books.lua:342
+#: desktop_modules/module_recent.lua:536
+#: desktop_modules/module_tbr.lua:749
 msgid "Scale for the cover thumbnails only.\nText and progress bar follow the module scale.\n100% is the default size."
 msgstr ""
 
-#: sui_menu.lua:3335
+#: sui_menu.lua:3336
 msgid "Scale for the folder name overlay text.\n100% is the default size."
 msgstr ""
 
-#: sui_quicksettings_bar.lua:1297
 #: desktop_modules/module_action_list.lua:571
 #: desktop_modules/module_new_books.lua:354
+#: sui_quicksettings_bar.lua:1297
 msgid "Scale for the label text.\n100% is the default size."
 msgstr ""
 
-#: sui_menu.lua:2844
+#: sui_menu.lua:2845
 msgid "Scale for the library badges (progress, pages, etc.).\n100% is the default size."
 msgstr ""
 
-#: desktop_modules/module_recent.lua:532
+#: desktop_modules/module_recent.lua:550
 #: desktop_modules/module_tbr.lua:740
 msgid "Scale for the percentage read text.\n100% is the default size."
 msgstr ""
@@ -3141,17 +3191,17 @@ msgstr ""
 msgid "Scale for this module."
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1308
-#: desktop_modules/module_collections.lua:660
 #: desktop_modules/module_action_list.lua:563
-#: desktop_modules/module_recent.lua:504
-#: desktop_modules/module_tbr.lua:536
-#: desktop_modules/module_reading_stats.lua:575
-#: desktop_modules/module_reading_goals.lua:817
-#: desktop_modules/module_clock.lua:790
-#: desktop_modules/module_new_books.lua:328
+#: desktop_modules/module_clock.lua:793
+#: desktop_modules/module_collections.lua:660
 #: desktop_modules/module_currently.lua:1000
+#: desktop_modules/module_new_books.lua:328
 #: desktop_modules/module_quick_actions.lua:548
+#: desktop_modules/module_quote.lua:1309
+#: desktop_modules/module_reading_goals.lua:818
+#: desktop_modules/module_reading_stats.lua:585
+#: desktop_modules/module_recent.lua:522
+#: desktop_modules/module_tbr.lua:536
 msgid "Scale for this module.\n100% is the default size."
 msgstr ""
 
@@ -3167,11 +3217,11 @@ msgstr ""
 msgid "Scales the section label text above each module.\n100% is the default size."
 msgstr ""
 
-#: sui_menu.lua:3459
+#: sui_menu.lua:3460
 msgid "Scan Subfolders for Covers"
 msgstr ""
 
-#: sui_titlebar.lua:104
+#: sui_titlebar.lua:111
 msgid "Search"
 msgstr ""
 
@@ -3188,7 +3238,7 @@ msgstr ""
 msgid "Select"
 msgstr ""
 
-#: sui_menu.lua:3929
+#: sui_menu.lua:3930
 #: sui_presets.lua:721
 #: sui_presets.lua:729
 #: sui_presets.lua:734
@@ -3211,18 +3261,19 @@ msgstr ""
 msgid "Sepia Classic"
 msgstr ""
 
+#: desktop_modules/module_clock.lua:63
 #: sui_stats_windows.lua:2837
-#: desktop_modules/module_clock.lua:62
 msgid "September"
 msgstr ""
 
-#: sui_quickactions.lua:863
+#: fork/library_router.lua:26
+#: sui_browsemeta.lua:80
 #: sui_config.lua:133
-#: sui_browsemeta.lua:78
+#: sui_quickactions.lua:865
 msgid "Series"
 msgstr ""
 
-#: sui_menu.lua:2991
+#: sui_menu.lua:2992
 msgid "Series Index"
 msgstr ""
 
@@ -3231,15 +3282,15 @@ msgstr ""
 msgid "Set"
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:959
-#: desktop_modules/module_reading_goals.lua:974
-#: desktop_modules/module_reading_goals.lua:989
+#: desktop_modules/module_reading_goals.lua:960
+#: desktop_modules/module_reading_goals.lua:975
+#: desktop_modules/module_reading_goals.lua:990
 msgid "Set Goal"
 msgstr ""
 
+#: sui_browsemeta.lua:1455
 #: sui_foldercovers.lua:924
 #: sui_foldercovers.lua:1237
-#: sui_browsemeta.lua:1386
 msgid "Set folder cover"
 msgstr ""
 
@@ -3247,8 +3298,8 @@ msgstr ""
 msgid "Set your reading goal"
 msgstr ""
 
-#: sui_quickactions.lua:832
 #: sui_config.lua:130
+#: sui_quickactions.lua:834
 msgid "Settings"
 msgstr ""
 
@@ -3264,25 +3315,25 @@ msgstr ""
 msgid "Settings on Long Tap"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:198
-#: desktop_modules/module_clock.lua:248
+#: desktop_modules/module_clock.lua:200
+#: desktop_modules/module_clock.lua:250
 msgid "Seven"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:208
-#: desktop_modules/module_clock.lua:251
+#: desktop_modules/module_clock.lua:210
+#: desktop_modules/module_clock.lua:253
 msgid "Seventeen"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:821
+#: desktop_modules/module_clock.lua:824
 msgid "Show Battery"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:809
+#: desktop_modules/module_clock.lua:812
 msgid "Show Clock"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:815
+#: desktop_modules/module_clock.lua:818
 msgid "Show Date"
 msgstr ""
 
@@ -3302,8 +3353,8 @@ msgstr ""
 msgid "Show a brief \"Loading statistics\xe2\x80\xa6\" notice when opening a statistics window, preventing accidental double-taps while e-ink refreshes."
 msgstr ""
 
-#: desktop_modules/module_recent.lua:590
 #: desktop_modules/module_coverdeck.lua:1443
+#: desktop_modules/module_recent.lua:608
 msgid "Show finished books"
 msgstr ""
 
@@ -3335,18 +3386,18 @@ msgstr ""
 msgid "Simple"
 msgstr ""
 
-#: sui_menu.lua:4483
-#: sui_menu.lua:4488
-#: main.lua:2291
-#: main.lua:2304
+#: main.lua:2305
+#: main.lua:2318
+#: sui_menu.lua:4484
+#: sui_menu.lua:4489
 msgid "Simple UI"
 msgstr ""
 
-#: sui_updater.lua:428
+#: sui_updater.lua:424
 msgid "Simple UI %s installed.\n\nRestart KOReader to apply the update?"
 msgstr ""
 
-#: sui_updater.lua:475
+#: sui_updater.lua:471
 msgid "Simple UI %s is available!\nYou have %s."
 msgstr ""
 
@@ -3358,56 +3409,56 @@ msgstr ""
 msgid "Simple UI is designed to be simple and flexible. Here are a few tips to get the most out of it."
 msgstr ""
 
-#: sui_updater.lua:469
+#: sui_updater.lua:465
 msgid "Simple UI is up to date (%s)."
 msgstr ""
 
-#: sui_menu.lua:4505
+#: sui_menu.lua:4506
 msgid "Simple UI will be %s after restart.\n\nRestart now?"
 msgstr ""
 
-#: main.lua:869
+#: main.lua:871
 msgid "Simple UI: Go to Homescreen"
 msgstr ""
 
-#: main.lua:875
+#: main.lua:877
 msgid "Simple UI: Go to Library"
 msgstr ""
 
-#: main.lua:893
+#: main.lua:895
 msgid "Simple UI: Recent"
 msgstr ""
 
-#: main.lua:887
+#: main.lua:889
 msgid "Simple UI: Settings"
 msgstr ""
 
-#: main.lua:881
+#: main.lua:883
 msgid "Simple UI: Toggle Homescreen / Library"
 msgstr ""
 
-#: sui_menu.lua:2791
+#: sui_menu.lua:2792
 msgid "Single Cover"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:197
-#: desktop_modules/module_clock.lua:247
+#: desktop_modules/module_clock.lua:199
+#: desktop_modules/module_clock.lua:249
 msgid "Six"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:207
-#: desktop_modules/module_clock.lua:251
+#: desktop_modules/module_clock.lua:209
+#: desktop_modules/module_clock.lua:253
 msgid "Sixteen"
 msgstr ""
 
+#: desktop_modules/module_quick_actions.lua:560
+#: desktop_modules/module_quick_actions.lua:561
 #: sui_menu.lua:1022
-#: sui_menu.lua:2835
+#: sui_menu.lua:2836
 #: sui_quicksettings_bar.lua:1295
 #: sui_quicksettings_bar.lua:1296
 #: sui_window.lua:2101
 #: sui_window.lua:2108
-#: desktop_modules/module_quick_actions.lua:560
-#: desktop_modules/module_quick_actions.lua:561
 msgid "Size"
 msgstr ""
 
@@ -3419,7 +3470,7 @@ msgstr ""
 msgid "Size of the tab label text.\n100% is the default size."
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:718
+#: desktop_modules/module_reading_stats.lua:728
 msgid "Size of the text inside the stat cards.\nDoes not affect card size or padding.\n100% is the default size."
 msgstr ""
 
@@ -3431,24 +3482,24 @@ msgstr ""
 msgid "Small"
 msgstr ""
 
-#: sui_menu.lua:3232
-#: sui_menu.lua:3236
-#: sui_quicksettings_bar.lua:1365
 #: desktop_modules/module_quick_actions.lua:622
+#: sui_menu.lua:3233
+#: sui_menu.lua:3237
+#: sui_quicksettings_bar.lua:1365
 msgid "Solid"
 msgstr ""
 
 #: desktop_modules/module_collections.lua:920
-#: desktop_modules/module_recent.lua:552
-#: desktop_modules/module_tbr.lua:766
-#: desktop_modules/module_reading_goals.lua:1080
-#: desktop_modules/module_new_books.lua:369
 #: desktop_modules/module_currently.lua:1488
+#: desktop_modules/module_new_books.lua:369
+#: desktop_modules/module_reading_goals.lua:1081
+#: desktop_modules/module_recent.lua:570
+#: desktop_modules/module_tbr.lua:766
 msgid "Solid Background"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:1334
 #: desktop_modules/module_coverdeck.lua:1173
+#: desktop_modules/module_quote.lua:1335
 msgid "Source"
 msgstr ""
 
@@ -3498,15 +3549,15 @@ msgstr ""
 msgid "Statistics database library not available."
 msgstr ""
 
-#: sui_quickactions.lua:816
+#: sui_quickactions.lua:818
 msgid "Statistics plugin not available."
 msgstr ""
 
-#: sui_quickactions.lua:801
-#: sui_config.lua:128
 #: desktop_modules/module_currently.lua:1194
 #: desktop_modules/module_currently.lua:1276
 #: desktop_modules/module_currently.lua:1337
+#: sui_config.lua:128
+#: sui_quickactions.lua:803
 msgid "Stats"
 msgstr ""
 
@@ -3514,10 +3565,10 @@ msgstr ""
 msgid "Stats layout"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:882
-#: desktop_modules/module_reading_goals.lua:1113
 #: desktop_modules/module_coverdeck.lua:1476
 #: desktop_modules/module_currently.lua:1571
+#: desktop_modules/module_reading_goals.lua:1114
+#: desktop_modules/module_reading_stats.lua:892
 msgid "Stats updated successfully."
 msgstr ""
 
@@ -3545,12 +3596,12 @@ msgstr ""
 msgid "Status, title, navigation and pagination"
 msgstr ""
 
-#: sui_stats_windows.lua:3518
 #: desktop_modules/module_reading_stats.lua:94
+#: sui_stats_windows.lua:3520
 msgid "Streak"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:827
+#: desktop_modules/module_reading_stats.lua:837
 msgid "Streak Mode"
 msgstr ""
 
@@ -3558,10 +3609,10 @@ msgstr ""
 msgid "Stretch to fill screen"
 msgstr ""
 
-#: sui_menu.lua:4534
+#: desktop_modules/module_reading_stats.lua:738
+#: sui_menu.lua:4535
 #: sui_settings_window.lua:272
 #: sui_settings_window.lua:854
-#: desktop_modules/module_reading_stats.lua:728
 msgid "Style"
 msgstr ""
 
@@ -3574,7 +3625,7 @@ msgstr ""
 msgid "Sun"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:56
+#: desktop_modules/module_clock.lua:57
 msgid "Sunday"
 msgstr ""
 
@@ -3582,20 +3633,20 @@ msgstr ""
 msgid "Swipe Indicator"
 msgstr ""
 
-#: sui_quickactions.lua:1668
-#: sui_quickactions.lua:1671
-#: sui_quickactions.lua:2341
-#: sui_quickactions.lua:2437
+#: sui_quickactions.lua:1670
+#: sui_quickactions.lua:1673
+#: sui_quickactions.lua:2347
+#: sui_quickactions.lua:2443
 msgid "System Actions"
 msgstr ""
 
-#: sui_menu.lua:3571
-#: sui_menu.lua:3579
+#: sui_menu.lua:3572
+#: sui_menu.lua:3580
 #: sui_style.lua:1392
 msgid "System Icons"
 msgstr ""
 
-#: sui_quickactions.lua:2762
+#: sui_quickactions.lua:2777
 msgid "System action error: %s"
 msgstr ""
 
@@ -3676,14 +3727,15 @@ msgstr ""
 msgid "Tabs  (%d/%d — at limit)"
 msgstr ""
 
-#: sui_quickactions.lua:881
+#: fork/library_router.lua:27
+#: sui_browsemeta.lua:81
 #: sui_config.lua:135
-#: sui_browsemeta.lua:79
+#: sui_quickactions.lua:883
 msgid "Tags"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:201
-#: desktop_modules/module_clock.lua:249
+#: desktop_modules/module_clock.lua:203
+#: desktop_modules/module_clock.lua:251
 msgid "Ten"
 msgstr ""
 
@@ -3691,25 +3743,25 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: sui_menu.lua:3332
-#: desktop_modules/module_collections.lua:671
-#: desktop_modules/module_collections.lua:672
 #: desktop_modules/module_action_list.lua:569
 #: desktop_modules/module_action_list.lua:570
-#: desktop_modules/module_recent.lua:530
-#: desktop_modules/module_recent.lua:531
-#: desktop_modules/module_tbr.lua:738
-#: desktop_modules/module_tbr.lua:739
-#: desktop_modules/module_reading_stats.lua:714
-#: desktop_modules/module_reading_stats.lua:717
-#: desktop_modules/module_new_books.lua:352
-#: desktop_modules/module_new_books.lua:353
+#: desktop_modules/module_collections.lua:671
+#: desktop_modules/module_collections.lua:672
 #: desktop_modules/module_currently.lua:1024
 #: desktop_modules/module_currently.lua:1025
+#: desktop_modules/module_new_books.lua:352
+#: desktop_modules/module_new_books.lua:353
+#: desktop_modules/module_reading_stats.lua:724
+#: desktop_modules/module_reading_stats.lua:727
+#: desktop_modules/module_recent.lua:548
+#: desktop_modules/module_recent.lua:549
+#: desktop_modules/module_tbr.lua:738
+#: desktop_modules/module_tbr.lua:739
+#: sui_menu.lua:3333
 msgid "Text Size"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:715
+#: desktop_modules/module_reading_stats.lua:725
 msgid "Text Size — %d%%"
 msgstr ""
 
@@ -3734,22 +3786,22 @@ msgstr ""
 msgid "The «To Be Read» collection cannot be renamed."
 msgstr ""
 
-#: sui_menu.lua:4356
+#: sui_menu.lua:4357
 msgid "Theme Colors"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:204
-#: desktop_modules/module_clock.lua:250
+#: desktop_modules/module_clock.lua:206
+#: desktop_modules/module_clock.lua:252
 msgid "Thirteen"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:216
-#: desktop_modules/module_clock.lua:255
+#: desktop_modules/module_clock.lua:218
+#: desktop_modules/module_clock.lua:257
 msgid "Thirty"
 msgstr ""
 
-#: sui_quickactions.lua:2921
-#: sui_quickactions.lua:3007
+#: sui_quickactions.lua:2942
+#: sui_quickactions.lua:3028
 msgid "This group is empty.\nAdd actions to it from Settings → Quick Actions."
 msgstr ""
 
@@ -3775,12 +3827,12 @@ msgstr ""
 msgid "This week — Time"
 msgstr ""
 
-#: sui_menu.lua:4422
+#: sui_menu.lua:4423
 msgid "This will delete all Simple UI settings and restart KOReader.\nAre you sure?"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:194
-#: desktop_modules/module_clock.lua:246
+#: desktop_modules/module_clock.lua:196
+#: desktop_modules/module_clock.lua:248
 msgid "Three"
 msgstr ""
 
@@ -3788,7 +3840,7 @@ msgstr ""
 msgid "Thu"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:57
+#: desktop_modules/module_clock.lua:58
 msgid "Thursday"
 msgstr ""
 
@@ -3802,9 +3854,9 @@ msgstr ""
 msgid "Time remaining"
 msgstr ""
 
-#: sui_titlebar.lua:106
 #: desktop_modules/module_coverdeck.lua:90
 #: desktop_modules/module_currently.lua:246
+#: sui_titlebar.lua:113
 msgid "Title"
 msgstr ""
 
@@ -3817,37 +3869,37 @@ msgstr ""
 msgid "Title Bar will be %s after restart.\n\nRestart now?"
 msgstr ""
 
-#: sui_menu.lua:3394
+#: sui_menu.lua:3395
 msgid "Title and Author"
 msgstr ""
 
-#: sui_menu.lua:3345
+#: sui_menu.lua:3346
 msgid "Title and Author Below Covers"
 msgstr ""
 
-#: sui_menu.lua:3406
+#: sui_menu.lua:3407
 msgid "Title and author strip enabled.\n\nRestart now?"
 msgstr ""
 
-#: sui_menu.lua:3372
+#: sui_menu.lua:3373
 msgid "Title only"
 msgstr ""
 
-#: sui_menu.lua:3361
+#: sui_menu.lua:3362
 msgid "Title strip disabled.\n\nRestart now?"
 msgstr ""
 
-#: sui_menu.lua:3384
+#: sui_menu.lua:3385
 msgid "Title strip enabled.\n\nRestart now?"
 msgstr ""
 
+#: desktop_modules/module_coverdeck.lua:1165
+#: desktop_modules/module_coverdeck.lua:1187
 #: desktop_modules/module_tbr.lua:257
 #: desktop_modules/module_tbr.lua:258
 #: desktop_modules/module_tbr.lua:273
 #: desktop_modules/module_tbr.lua:309
 #: desktop_modules/module_tbr.lua:755
-#: desktop_modules/module_coverdeck.lua:1165
-#: desktop_modules/module_coverdeck.lua:1187
 msgid "To Be Read"
 msgstr ""
 
@@ -3859,10 +3911,14 @@ msgstr ""
 msgid "To Be Read list is full (max. 5 books)."
 msgstr ""
 
-#: desktop_modules/module_reading_goals.lua:652
-#: desktop_modules/module_reading_goals.lua:654
-#: desktop_modules/module_reading_goals.lua:708
-#: desktop_modules/module_reading_goals.lua:711
+#: desktop_modules/module_reading_goals.lua:71
+#: desktop_modules/module_reading_goals.lua:72
+#: desktop_modules/module_reading_goals.lua:159
+#: desktop_modules/module_reading_goals.lua:160
+#: desktop_modules/module_reading_goals.lua:653
+#: desktop_modules/module_reading_goals.lua:655
+#: desktop_modules/module_reading_goals.lua:709
+#: desktop_modules/module_reading_goals.lua:712
 msgid "Today"
 msgstr ""
 
@@ -3874,12 +3930,12 @@ msgstr ""
 msgid "Today — Time"
 msgstr ""
 
-#: sui_menu.lua:2866
-#: sui_menu.lua:2873
-#: sui_menu.lua:2877
-#: sui_menu.lua:3277
-#: sui_menu.lua:3284
 #: desktop_modules/module_collections.lua:942
+#: sui_menu.lua:2867
+#: sui_menu.lua:2874
+#: sui_menu.lua:2878
+#: sui_menu.lua:3278
+#: sui_menu.lua:3285
 msgid "Top"
 msgstr ""
 
@@ -3887,12 +3943,12 @@ msgstr ""
 msgid "Top Bar"
 msgstr ""
 
-#: sui_homescreen.lua:1868
+#: sui_homescreen.lua:1877
 msgid "Top Margin"
 msgstr ""
 
 #: sui_stats_windows.lua:948
-#: sui_stats_windows.lua:3673
+#: sui_stats_windows.lua:3675
 msgid "Total"
 msgstr ""
 
@@ -3901,10 +3957,10 @@ msgstr ""
 msgid "Total time"
 msgstr ""
 
-#: sui_menu.lua:3232
-#: sui_menu.lua:3249
-#: sui_quicksettings_bar.lua:1355
 #: desktop_modules/module_quick_actions.lua:612
+#: sui_menu.lua:3233
+#: sui_menu.lua:3250
+#: sui_quicksettings_bar.lua:1355
 msgid "Transparent"
 msgstr ""
 
@@ -3920,44 +3976,44 @@ msgstr ""
 msgid "Tue"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:56
+#: desktop_modules/module_clock.lua:57
 msgid "Tuesday"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:203
-#: desktop_modules/module_clock.lua:249
+#: desktop_modules/module_clock.lua:205
+#: desktop_modules/module_clock.lua:251
 msgid "Twelve"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:215
-#: desktop_modules/module_clock.lua:255
+#: desktop_modules/module_clock.lua:217
+#: desktop_modules/module_clock.lua:257
 msgid "Twenty"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:193
-#: desktop_modules/module_clock.lua:246
+#: desktop_modules/module_clock.lua:195
+#: desktop_modules/module_clock.lua:248
 msgid "Two"
 msgstr ""
 
-#: sui_menu.lua:3054
-#: sui_menu.lua:3121
+#: sui_menu.lua:3055
+#: sui_menu.lua:3122
 msgid "Type"
 msgstr ""
 
-#: sui_menu.lua:4252
-#: sui_menu.lua:4255
+#: sui_menu.lua:4253
+#: sui_menu.lua:4256
 msgid "UI Font"
 msgstr ""
 
-#: sui_menu.lua:4259
+#: sui_menu.lua:4260
 msgid "UI Font  (default)"
 msgstr ""
 
-#: sui_menu.lua:4261
+#: sui_menu.lua:4262
 msgid "UI Font  [%s]"
 msgstr ""
 
-#: sui_menu.lua:3421
+#: sui_menu.lua:3422
 msgid "Uniformize Covers (2:3)"
 msgstr ""
 
@@ -3970,7 +4026,7 @@ msgid "Unsupported format (use a folder or a .zip file)"
 msgstr ""
 
 #: sui_quickactions.lua:92
-#: sui_quickactions.lua:1625
+#: sui_quickactions.lua:1627
 #: sui_style.lua:1128
 #: sui_style.lua:1336
 msgid "Unsupported icon format.\nPlease use a PNG or SVG file."
@@ -3981,27 +4037,27 @@ msgstr ""
 msgid "Update"
 msgstr ""
 
-#: desktop_modules/module_reading_stats.lua:858
-#: desktop_modules/module_reading_goals.lua:1089
 #: desktop_modules/module_coverdeck.lua:1452
 #: desktop_modules/module_currently.lua:1547
+#: desktop_modules/module_reading_goals.lua:1090
+#: desktop_modules/module_reading_stats.lua:868
 msgid "Update Stats Now"
 msgstr ""
 
-#: sui_updater.lua:448
+#: sui_updater.lua:444
 msgid "Update cancelled."
 msgstr ""
 
-#: sui_updater.lua:649
+#: sui_updater.lua:645
 msgid "Update check cancelled."
 msgstr ""
 
-#: sui_menu.lua:4007
+#: sui_menu.lua:4008
 #: sui_presets.lua:883
 msgid "Update with current settings"
 msgstr ""
 
-#: sui_menu.lua:4407
+#: sui_menu.lua:4408
 msgid "Updater module not found."
 msgstr ""
 
@@ -4009,7 +4065,7 @@ msgstr ""
 msgid "Use freeze"
 msgstr ""
 
-#: sui_quickactions.lua:1821
+#: sui_quickactions.lua:1823
 msgid "Use this Nerd Font icon?"
 msgstr ""
 
@@ -4021,34 +4077,34 @@ msgstr ""
 msgid "Version, author and updates"
 msgstr ""
 
-#: sui_menu.lua:4379
+#: sui_menu.lua:4380
 msgid "Version: %s"
 msgstr ""
 
-#: sui_homescreen.lua:1871
+#: sui_homescreen.lua:1880
 msgid "Vertical space above this module.\n100% is the default spacing."
 msgstr ""
 
-#: desktop_modules/module_clock.lua:888
+#: desktop_modules/module_clock.lua:891
 msgid "Vertical space between the clock and the date.\n100% is the default spacing."
 msgstr ""
 
-#: desktop_modules/module_clock.lua:914
+#: desktop_modules/module_clock.lua:917
 msgid "Vertical space between the date (or clock) and the battery.\n100% is the default spacing."
 msgstr ""
 
-#: sui_menu.lua:2943
-#: sui_menu.lua:2997
-#: sui_menu.lua:3229
+#: sui_menu.lua:2944
+#: sui_menu.lua:2998
+#: sui_menu.lua:3230
 msgid "Visibility"
 msgstr ""
 
-#: sui_menu.lua:2939
-#: sui_menu.lua:2945
-#: sui_menu.lua:2949
-#: sui_menu.lua:2993
-#: sui_menu.lua:2999
-#: sui_menu.lua:3003
+#: sui_menu.lua:2940
+#: sui_menu.lua:2946
+#: sui_menu.lua:2950
+#: sui_menu.lua:2994
+#: sui_menu.lua:3000
+#: sui_menu.lua:3004
 msgid "Visible"
 msgstr ""
 
@@ -4057,8 +4113,8 @@ msgstr ""
 msgid "WEEK STREAK"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:234
-#: desktop_modules/module_clock.lua:259
+#: desktop_modules/module_clock.lua:236
+#: desktop_modules/module_clock.lua:261
 msgid "WORD_CLOCK_TENS_SEP"
 msgstr ""
 
@@ -4090,7 +4146,7 @@ msgstr ""
 msgid "Wed"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:56
+#: desktop_modules/module_clock.lua:57
 msgid "Wednesday"
 msgstr ""
 
@@ -4099,7 +4155,7 @@ msgstr ""
 msgid "Welcome to Simple UI"
 msgstr ""
 
-#: sui_updater.lua:476
+#: sui_updater.lua:472
 msgid "What's new:"
 msgstr ""
 
@@ -4131,8 +4187,8 @@ msgstr ""
 msgid "When waking the device from sleep/suspend, always return to the Home Screen — even if a book was open when it went to sleep."
 msgstr ""
 
-#: sui_quickactions.lua:767
 #: sui_config.lua:125
+#: sui_quickactions.lua:769
 msgid "Wi-Fi"
 msgstr ""
 
@@ -4148,7 +4204,7 @@ msgstr ""
 msgid "WiFi not available on this device."
 msgstr ""
 
-#: sui_quickactions.lua:1965
+#: sui_quickactions.lua:1967
 msgid "Wikipedia Lookup"
 msgstr ""
 
@@ -4156,8 +4212,8 @@ msgstr ""
 msgid "With percentage"
 msgstr ""
 
-#: desktop_modules/module_clock.lua:831
-#: desktop_modules/module_clock.lua:842
+#: desktop_modules/module_clock.lua:834
+#: desktop_modules/module_clock.lua:845
 msgid "Word"
 msgstr ""
 
@@ -4181,7 +4237,7 @@ msgstr ""
 msgid "You have %d freeze(s) available.\nUse one to cover %s?"
 msgstr ""
 
-#: desktop_modules/module_quote.lua:952
+#: desktop_modules/module_quote.lua:953
 msgid "Your highlights"
 msgstr ""
 
@@ -4193,8 +4249,8 @@ msgstr ""
 msgid "aug"
 msgstr ""
 
-#: sui_stats_windows.lua:2306
 #: desktop_modules/module_reading_stats.lua:93
+#: sui_stats_windows.lua:2306
 msgid "books finished"
 msgstr ""
 
@@ -4214,15 +4270,15 @@ msgstr ""
 msgid "dec"
 msgstr ""
 
-#: sui_quickactions.lua:1617
-#: sui_quickactions.lua:2575
+#: sui_quickactions.lua:1619
+#: sui_quickactions.lua:2581
 msgid "default"
 msgstr ""
 
 #: sui_menu.lua:842
 #: sui_menu.lua:1108
 #: sui_menu.lua:1748
-#: sui_menu.lua:4505
+#: sui_menu.lua:4506
 #: sui_quicksettings_bar.lua:1184
 msgid "disabled"
 msgstr ""
@@ -4234,7 +4290,7 @@ msgstr ""
 #: sui_menu.lua:842
 #: sui_menu.lua:1108
 #: sui_menu.lua:1748
-#: sui_menu.lua:4505
+#: sui_menu.lua:4506
 #: sui_quicksettings_bar.lua:1184
 msgid "enabled"
 msgstr ""
@@ -4247,7 +4303,7 @@ msgstr ""
 msgid "ffi/archiver not available in this KOReader version"
 msgstr ""
 
-#: sui_quickactions.lua:1841
+#: sui_quickactions.lua:1843
 msgid "hex code, e.g. E001"
 msgstr ""
 
@@ -4268,7 +4324,7 @@ msgstr ""
 msgid "jun"
 msgstr ""
 
-#: sui_updater.lua:663
+#: sui_updater.lua:659
 msgid "latest"
 msgstr ""
 
@@ -4284,9 +4340,9 @@ msgstr ""
 msgid "no streak"
 msgstr ""
 
-#: sui_quickactions.lua:1396
-#: sui_quickactions.lua:2672
-#: sui_quickactions.lua:2691
+#: sui_quickactions.lua:1398
+#: sui_quickactions.lua:2678
+#: sui_quickactions.lua:2697
 msgid "not configured"
 msgstr ""
 
@@ -4347,34 +4403,34 @@ msgstr ""
 msgid "sep"
 msgstr ""
 
-#: sui_updater.lua:665
+#: sui_updater.lua:661
 msgid "⬆ Update available: %s"
 msgstr ""
 
+#: desktop_modules/module_action_list.lua:459
+#: desktop_modules/module_collections.lua:992
+#: desktop_modules/module_quick_actions.lua:377
+#: desktop_modules/module_reading_stats.lua:826
 #: sui_menu.lua:337
 #: sui_menu.lua:1929
-#: desktop_modules/module_collections.lua:992
-#: desktop_modules/module_action_list.lua:459
-#: desktop_modules/module_reading_stats.lua:816
-#: desktop_modules/module_quick_actions.lua:377
 msgid "  (%d left)"
 msgid_plural "  (%d left)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop_modules/module_reading_goals.lua:847
+#: desktop_modules/module_reading_goals.lua:848
 msgid "  Set Goal  (%d book in %s)"
 msgid_plural "  Set Goal  (%d books in %s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop_modules/module_reading_goals.lua:472
+#: desktop_modules/module_reading_goals.lua:473
 msgid "%d book"
 msgid_plural "%d books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop_modules/module_reading_goals.lua:952
+#: desktop_modules/module_reading_goals.lua:953
 msgid "%d book in %s"
 msgid_plural "%d books in %s"
 msgstr[0] ""
@@ -4402,21 +4458,21 @@ msgid_plural "%d days of reading"
 msgstr[0] ""
 msgstr[1] ""
 
-#: sui_stats_windows.lua:3433
+#: sui_stats_windows.lua:3436
 msgid "%d freeze available"
 msgid_plural "%d freezes available"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop_modules/module_reading_goals.lua:1038
+#: desktop_modules/module_reading_goals.lua:1039
 msgid "%d in %s"
 msgid_plural "%d in %s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: sui_quickactions.lua:1388
-#: sui_quickactions.lua:2664
-#: sui_quickactions.lua:2685
+#: sui_quickactions.lua:1390
+#: sui_quickactions.lua:2670
+#: sui_quickactions.lua:2691
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
@@ -4429,27 +4485,27 @@ msgid_plural "%d weeks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop_modules/module_reading_goals.lua:470
+#: desktop_modules/module_reading_goals.lua:471
 msgid "%d/%d book"
 msgid_plural "%d/%d books"
 msgstr[0] ""
 msgstr[1] ""
 
 #: desktop_modules/module_collections.lua:355
-#: desktop_modules/module_reading_stats.lua:313
 #: desktop_modules/module_quick_actions.lua:493
+#: desktop_modules/module_reading_stats.lua:323
 msgid "(%d/%d — %d left)"
 msgid_plural "(%d/%d — %d left)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: sui_quickactions.lua:2192
+#: sui_quickactions.lua:2198
 msgid "Group (%d item)"
 msgid_plural "Group (%d items)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop_modules/module_reading_goals.lua:1029
+#: desktop_modules/module_reading_goals.lua:1030
 msgid "Manually Tracked Books  (%d in %s)"
 msgid_plural "Manually Tracked Books  (%d in %s)"
 msgstr[0] ""
@@ -4468,26 +4524,26 @@ msgid_plural "Text shown in the top bar.\nMaximum %d characters."
 msgstr[0] ""
 msgstr[1] ""
 
-#: sui_menu.lua:1893
-#: sui_menu.lua:2012
 #: desktop_modules/module_action_list.lua:396
 #: desktop_modules/module_action_list.lua:533
 #: desktop_modules/module_quick_actions.lua:319
 #: desktop_modules/module_quick_actions.lua:460
+#: sui_menu.lua:1893
+#: sui_menu.lua:2012
 msgid "The maximum of %d action per module has been reached. Remove one first."
 msgid_plural "The maximum of %d actions per module has been reached. Remove one first."
 msgstr[0] ""
 msgstr[1] ""
 
-#: sui_quickactions.lua:1454
-#: sui_quickactions.lua:2628
+#: sui_quickactions.lua:1456
+#: sui_quickactions.lua:2634
 msgid "The maximum of %d quick action has been reached. Delete one first."
 msgid_plural "The maximum of %d quick actions has been reached. Delete one first."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop_modules/module_reading_stats.lua:602
-#: desktop_modules/module_reading_stats.lua:684
+#: desktop_modules/module_reading_stats.lua:612
+#: desktop_modules/module_reading_stats.lua:694
 msgid "The maximum of %d stat per row has been reached. Remove one first."
 msgid_plural "The maximum of %d stats per row has been reached. Remove one first."
 msgstr[0] ""

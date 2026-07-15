@@ -23,6 +23,7 @@ local UIManager    = require("ui/uimanager")
 local SUIStyle     = require("sui_style")
 local Config       = require("sui_config")
 local SUISettings = require("sui_store")
+local ForkClockStyle = require("fork/clock_style")
 local PAD          = UI.PAD
 local PAD2         = UI.PAD2
 local CLR_TEXT_SUB = UI.CLR_TEXT_SUB
@@ -71,12 +72,13 @@ end
 -- Pixel constants — base values at 100% scale; scaled at render time.
 -- ---------------------------------------------------------------------------
 
-local _BASE_CLOCK_W       = Screen:scaleBySize(70)
-local _BASE_CLOCK_FS      = 75  -- display clock — intentionally oversized, not part of type scale
-local _BASE_DATE_H        = Screen:scaleBySize(17)
-local _BASE_DATE_GAP      = Screen:scaleBySize(19)
-local _BASE_DATE_FS       = SUIStyle.FS_SUBTITLE  -- 20: date text
-local _BASE_BATT_FS       = SUIStyle.FS_BODY      -- 18: battery text
+local _V15_METRICS        = ForkClockStyle.baseMetrics(Screen)
+local _BASE_CLOCK_W       = _V15_METRICS.clock_w
+local _BASE_CLOCK_FS      = _V15_METRICS.clock_fs
+local _BASE_DATE_H        = _V15_METRICS.date_h
+local _BASE_DATE_GAP      = _V15_METRICS.date_gap
+local _BASE_DATE_FS       = _V15_METRICS.date_fs
+local _BASE_BATT_FS       = _V15_METRICS.battery_fs
 local _BASE_BATT_H        = Screen:scaleBySize(15)
 local _BASE_BATT_GAP      = Screen:scaleBySize(19)
 local _BASE_BOT_PAD_EXTRA = Screen:scaleBySize(4)
@@ -481,7 +483,7 @@ local function build(w, pfx, vspan_pool)
                 dimen = Geom:new{ w = inner_w, h = clock_w },
                 wrapText(UI.makeColoredText{
                     text    = datetime.secondsToHour(os.time(), G_reader_settings:isTrue("twelve_hour_clock")),
-                    face    = Font:getFace(SUIStyle.FACE_REGULAR, clock_fs),
+                    face    = ForkClockStyle.digitalFace(clock_fs),
                     bold    = true,
                     fgcolor = theme_fg,   -- nil → KOReader default (black); honours theme palette
                 }),
@@ -491,11 +493,12 @@ local function build(w, pfx, vspan_pool)
 
     if show_date then
         if #vg > 0 then vg[#vg+1] = _vspan(date_gap, vspan_pool) end
+        local date_text = _localDate()
         vg[#vg+1] = ContainerClass:new{
             dimen = Geom:new{ w = inner_w, h = date_h },
             wrapText(UI.makeColoredText{
-                text    = _localDate(),
-                face    = Font:getFace(SUIStyle.FACE_REGULAR, date_fs),
+                text    = date_text,
+                face    = ForkClockStyle.dateFace(date_text, date_fs),
                 fgcolor = sub_fg,
             }),
         }
@@ -508,7 +511,7 @@ local function build(w, pfx, vspan_pool)
             dimen = Geom:new{ w = inner_w, h = batt_h },
             wrapText(UI.makeColoredText{
                 text    = _battText(lvl, charging),
-                face    = Font:getFace(SUIStyle.FACE_REGULAR, batt_fs),
+                face    = ForkClockStyle.batteryFace(batt_fs),
                 fgcolor = sub_fg,
             }),
         }

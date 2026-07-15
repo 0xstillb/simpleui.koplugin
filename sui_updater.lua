@@ -20,13 +20,21 @@ local InfoMessage = require("ui/widget/infomessage")
 local ConfirmBox  = require("ui/widget/confirmbox")
 local logger      = require("logger")
 local _           = require("sui_i18n").translate
+local Version     = require("fork/version")
+
+-- Plugin directory and fork metadata are resolved once at module load time.
+local _plugin_dir = (debug.getinfo(1, "S").source or ""):match("^@?(.+)/[^/]+$")
+    or "/mnt/us/extensions/simpleui.koplugin"
+local ok_meta, FORK_META = pcall(dofile, _plugin_dir .. "/_meta.lua")
+if not ok_meta or type(FORK_META) ~= "table" then FORK_META = {} end
+local UPDATE_META = type(FORK_META.update) == "table" and FORK_META.update or {}
 
 -- ---------------------------------------------------------------------------
 -- Configuration
 -- ---------------------------------------------------------------------------
-local GITHUB_OWNER = "doctorhetfield-cmd"
-local GITHUB_REPO  = "simpleui.koplugin"
-local ASSET_NAME   = "simpleui.koplugin.zip"
+local GITHUB_OWNER = UPDATE_META.owner or "0xstillb"
+local GITHUB_REPO  = UPDATE_META.repo  or "simpleui.koplugin"
+local ASSET_NAME   = UPDATE_META.asset or "simpleui.koplugin.zip"
 
 local AUTO_CHECK_INTERVAL = 24 * 3600  -- seconds between automatic checks
 
@@ -54,10 +62,6 @@ local _has_update   = false
 local _latest_ver   = nil  -- string without "v", or nil
 local _dl_url       = nil  -- URL for the asset ZIP, or nil
 
--- Plugin directory — resolved once at module load time.
-local _plugin_dir = (debug.getinfo(1, "S").source or ""):match("^@?(.+)/[^/]+$")
-    or "/mnt/us/extensions/simpleui.koplugin"
-
 -- ---------------------------------------------------------------------------
 -- Helpers: version
 -- ---------------------------------------------------------------------------
@@ -76,24 +80,16 @@ end
 -- Returns true if version `a` is strictly greater than `b`.
 -- Supports "v1.2.3", "1.2.3", "1.2.3-beta1" (suffixes are ignored).
 local function _versionGt(a, b)
-    local function parts(v)
-        v = (v or ""):match("^v?(.-)[-+]") or (v or ""):match("^v?(.+)$") or ""
-        local t = {}
-        for n in (v .. "."):gmatch("(%d+)%.") do t[#t + 1] = tonumber(n) or 0 end
-        while #t < 3 do t[#t + 1] = 0 end
-        return t
-    end
-    local pa, pb = parts(a), parts(b)
-    for i = 1, 3 do
-        if pa[i] > pb[i] then return true end
-        if pa[i] < pb[i] then return false end
-    end
-    return false
+    return Version.isGreater(a, b)
+
 end
 
 local function _isValidAssetUrl(url)
-    return type(url) == "string"
-        and url:find("/releases/download/", 1, true) ~= nil
+    local expected = string.format(
+        "https://github.com/%s/%s/releases/download/",
+        GITHUB_OWNER, GITHUB_REPO
+    )
+    return type(url) == "string" and url:sub(1, #expected) == expected
 end
 
 -- ---------------------------------------------------------------------------

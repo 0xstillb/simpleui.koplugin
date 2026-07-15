@@ -22,6 +22,8 @@ local lfs             = require("libs/libkoreader-lfs")
 local util            = require("util")
 local Config          = require("sui_config")
 local SUIStyle        = require("sui_style")
+local ForkCoverStyle  = require("fork/cover_style")
+local ForkFont        = require("fork/font")
 
 local math_floor = math.floor
 local math_max   = math.max
@@ -216,11 +218,13 @@ function SH.coverPlaceholder(title, authors, w, h)
     w = tonumber(w) or 100
     h = tonumber(h) or 150
 
+    local cover_w = math_max(1, w - ForkCoverStyle.SHADOW_OFFSET)
+    local cover_h = math_max(1, h - ForkCoverStyle.SHADOW_OFFSET)
     local border = SUIStyle.BADGE_BORDER_SZ
     -- Inner dimensions (FakeCover uses width/height = outer - 2*bordersize,
     -- since margin=0 and padding=0)
-    local width  = w - 2 * border
-    local height = h - 2 * border
+    local width  = cover_w - 2 * border
+    local height = cover_h - 2 * border
     -- FakeCover uses 7/8 of width for text to leave lateral breathing room
     local text_width = math_floor(7 / 8 * width)
 
@@ -279,7 +283,7 @@ function SH.coverPlaceholder(title, authors, w, h)
         if authors then
             authors_wg = TextBoxWidget:new{
                 text      = authors,
-                face      = Font:getFace(SUIStyle.FACE_REGULAR, math_max(authors_font_max - sizedec, authors_font_min)),
+                face      = ForkFont.faceForText(authors, math_max(authors_font_max - sizedec, authors_font_min), SUIStyle.FACE_REGULAR),
                 width     = text_width,
                 alignment = "center",
                 bgcolor   = nil,
@@ -290,7 +294,7 @@ function SH.coverPlaceholder(title, authors, w, h)
         if title then
             title_wg = TextBoxWidget:new{
                 text      = title,
-                face      = Font:getFace(SUIStyle.FACE_REGULAR, math_max(title_font_max - sizedec, title_font_min)),
+                face      = ForkFont.faceForText(title, math_max(title_font_max - sizedec, title_font_min), SUIStyle.FACE_REGULAR),
                 width     = text_width,
                 alignment = "center",
                 bgcolor   = nil,
@@ -337,9 +341,9 @@ function SH.coverPlaceholder(title, authors, w, h)
     end
     table.insert(vgroup, VerticalSpan:new{ width = inter_pad })
 
-    return FrameContainer:new{
-        width      = w,
-        height     = h,
+    local frame = FrameContainer:new{
+        width      = cover_w,
+        height     = cover_h,
         bordersize = border,
         margin     = 0,
         padding    = 0,
@@ -350,15 +354,18 @@ function SH.coverPlaceholder(title, authors, w, h)
             vgroup,
         },
     }
+    return ForkCoverStyle.decorate(frame, cover_w, cover_h)
 end
 
 -- ---------------------------------------------------------------------------
 -- getBookCover
 -- ---------------------------------------------------------------------------
 function SH.getBookCover(filepath, w, h, align, stretch_limit)
-    -- Reserve 1px on each side for the border: request a bb that is 2px smaller.
-    local inner_w = math_max(1, w - 2)
-    local inner_h = math_max(1, h - 2)
+    local cover_w = math_max(1, w - ForkCoverStyle.SHADOW_OFFSET)
+    local cover_h = math_max(1, h - ForkCoverStyle.SHADOW_OFFSET)
+    local border = SUIStyle.BADGE_BORDER_SZ
+    local inner_w = math_max(1, cover_w - 2 * border)
+    local inner_h = math_max(1, cover_h - 2 * border)
     local bb = Config.getCoverBB(filepath, inner_w, inner_h, align, stretch_limit)
     if not bb then return nil end
     local ok, img = pcall(function()
@@ -372,13 +379,14 @@ function SH.getBookCover(filepath, w, h, align, stretch_limit)
         }
     end)
     if not (ok and img) then return nil end
-    -- padding=0 + bordersize=1: the FrameContainer outer size is inner_w+2 × inner_h+2 = w×h.
-    return FrameContainer:new{
-        bordersize = SUIStyle.BADGE_BORDER_SZ, color = _CLR_COVER_BORDER,
+    local frame = FrameContainer:new{
+        bordersize = border, color = _CLR_COVER_BORDER,
+        radius     = ForkCoverStyle.RADIUS,
         padding    = 0, margin = 0,
-        dimen      = Geom:new{ w = w, h = h },
+        dimen      = Geom:new{ w = cover_w, h = cover_h },
         img,
     }
+    return ForkCoverStyle.decorate(frame, cover_w, cover_h)
 end
 
 -- ---------------------------------------------------------------------------

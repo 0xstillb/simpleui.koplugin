@@ -36,6 +36,7 @@ local Config       = require("sui_config")
 local UI           = require("sui_core")
 local SUISettings  = require("sui_store")
 local SUIStyle     = require("sui_style")
+local RecentLayout = require("fork/recent_layout")
 local PAD          = UI.PAD
 local PAD2         = UI.PAD2
 local MOD_GAP      = UI.MOD_GAP
@@ -62,6 +63,16 @@ local function showFinished(pfx)
     return SUISettings:readSetting(pfx .. SETTING_SHOW_FINISHED) == true
 end
 
+local function measureLabelHeight(face)
+    local probe = TextWidget:new{
+        text = string.format(_("%d%% Read"), 100),
+        face = face,
+        bold = true,
+    }
+    local height = probe:getSize().h
+    if probe.free then probe:free() end
+    return height
+end
 
 local M = {}
 
@@ -102,7 +113,7 @@ function M.build(w, ctx)
     local thumb_scale = Config.getThumbScale("recent", ctx.pfx)
     local lbl_scale   = Config.getItemLabelScale("recent", ctx.pfx)
     local D           = SH.getDims(scale, thumb_scale)
-    local pct_fs = math.max(8, math.floor(_BASE_RB_PCT_FS * scale * lbl_scale))
+    local pct_fs      = RecentLayout.fontSize(_BASE_RB_PCT_FS, scale, lbl_scale)
 
     -- Theme colors
     local ok_ss, SUIStyle  = pcall(require, "sui_style")
@@ -111,14 +122,15 @@ function M.build(w, ctx)
     local _CLR_DARK_EFF    = _theme_fg or Blitbuffer.COLOR_BLACK
     local CLR_TEXT_SUB_EFF = _theme_secondary or _theme_fg or CLR_TEXT_SUB
 
-    local cols    = math.min(#recent_fps, 5)
     local cw      = D.RECENT_W
     local ch      = D.RECENT_H
     -- Space-between across 5 fixed slots with same lateral padding as other modules (PAD).
     local inner_w = w - PAD * 2
-    local gap     = math.floor((inner_w - 5 * cw) / 4)
+    local cols, gap = RecentLayout.slotGeometry(
+        inner_w, cw, #recent_fps, Screen:scaleBySize(4))
     -- Hoist the face lookup — same args for every cell, no need to call per iteration.
     local pct_face = Font:getFace(SUIStyle.FACE_REGULAR, pct_fs)
+    local pct_label_h = RecentLayout.labelHeight(D.RB_LABEL_H, measureLabelHeight(pct_face))
 
     local show_progress = showProgress(ctx.pfx)
     local show_text     = showText(ctx.pfx)
@@ -132,7 +144,12 @@ function M.build(w, ctx)
     local badge_r = math.floor(cw * 0.28)
 
     -- Total tappable cell height.
-    local cell_h = use_overlay and (ch + badge_r) or D.RECENT_CELL_H
+    local cell_h = RecentLayout.contentHeight(D, {
+        overlay = use_overlay,
+        progress = draw_progress,
+        text = draw_text,
+        label_height = pct_label_h,
+    })
 
     local row = HorizontalGroup:new{ align = "top" }
     local cover_slots = {}
@@ -470,23 +487,24 @@ end
 function M.getHeight(ctx)
     local SH  = getSH()
     local pfx = ctx and ctx.pfx or ""
-    local D   = SH.getDims(Config.getModuleScale("recent", pfx),
-                            Config.getThumbScale("recent", pfx))
+    local scale = Config.getModuleScale("recent", pfx)
+    local D = SH.getDims(scale, Config.getThumbScale("recent", pfx))
     local use_overlay = showOverlay(pfx)
-    local h = D.RECENT_H
-    if use_overlay then
-        local badge_r = math.floor(D.RECENT_W * 0.28)
-        h = h + badge_r
-    else
-        if showProgress(pfx) then
-            h = h + D.RB_GAP1 + D.RB_BAR_H
-            if showText(pfx) then h = h + D.RB_GAP2 end
-        end
-        if showText(pfx) then
-            if not showProgress(pfx) then h = h + D.RB_GAP1 end
-            h = h + D.RB_LABEL_H
-        end
+    local progress = showProgress(pfx) and not use_overlay
+    local text = showText(pfx) and not use_overlay
+    local label_height = D.RB_LABEL_H
+    if text then
+        local label_scale = Config.getItemLabelScale("recent", pfx)
+        local pct_fs = RecentLayout.fontSize(_BASE_RB_PCT_FS, scale, label_scale)
+        local face = Font:getFace(SUIStyle.FACE_REGULAR, pct_fs)
+        label_height = RecentLayout.labelHeight(D.RB_LABEL_H, measureLabelHeight(face))
     end
+    local h = RecentLayout.contentHeight(D, {
+        overlay = use_overlay,
+        progress = progress,
+        text = text,
+        label_height = label_height,
+    })
     if SUISettings:isTrue(pfx .. "recent_show_frame") or SUISettings:isTrue(pfx .. "recent_solid_bg") then
         h = h + PAD * 2
     end

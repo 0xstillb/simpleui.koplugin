@@ -1,0 +1,53 @@
+{
+  "tag": "v2.1.0-fork.1",
+  "tested_commit": "REPLACE_WITH_FULL_TESTED_SOURCE_COMMIT",
+  "tested_at": "YYYY-MM-DDTHH:MM:SS+07:00",
+  "tester": "REPLACE_ME",
+  "koreader_version": "REPLACE_ME",
+  "devices": [
+    "emulator model/version",
+    "physical device model/version"
+  ],
+  "gates": {
+    "upgrade_from_v1_5_0": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "settings_and_user_data_preserved": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "home_library_collections_folder_covers": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "grimmlink_add_delete_quick_actions": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "all_books_and_default_route": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "thai_and_mixed_thai_latin": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "suspend_resume_rotation_eink": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "ota_install_and_restart": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "emulator": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "physical_device": {
+      "status": "pending",
+      "evidence": ""
+    }
+  }
+}
