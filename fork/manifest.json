@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "upstream_url": "https://github.com/doctorhetfield-cmd/simpleui.koplugin.git",
   "upstream_tag": "2.1",
   "upstream_version": "2.1.0",
   "upstream_commit": "80c30db74d58a236f08305cde69daced24560ea1",
@@ -43,6 +44,7 @@
     "locale/simpleui.pot",
     "main.lua",
     "release/README.md",
+    "release/signoffs/v2.1.0-fork.1.json",
     "release/signoff-template.json",
     "scripts/extract_strings.py",
     "scripts/test_fork_adapters.lua",

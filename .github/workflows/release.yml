@@ -34,6 +34,12 @@ jobs:
           fetch-depth: 0
       - name: Install validators
         run: sudo apt-get update && sudo apt-get install -y gettext lua5.4 rsync
+      - name: Fetch upstream tag for validation
+        shell: bash
+        run: |
+          tag=$(python3 -c "import json; print(json.load(open('fork/manifest.json'))['upstream_tag'])")
+          url=$(python3 -c "import json; print(json.load(open('fork/manifest.json'))['upstream_url'])")
+          git fetch --no-tags "$url" "refs/tags/$tag:refs/tags/$tag"
       - name: Confirm tag and fork contract
         shell: bash
         run: |
