@@ -652,6 +652,8 @@ local function _registerBuiltins()
                 -- Prefer the live FM: ctx.fm may be stale after a reader close.
                 local FM2 = package.loaded["apps/filemanager/filemanager"]
                 local fm  = (FM2 and FM2.instance) or ctx.fm or _liveFM()
+                local ok_router, Router = pcall(require, "fork/library_router")
+                if ok_router and Router and Router.navigate(ctx) then return end
                 if not _goHome(fm) then
                     UIManager:scheduleIn(0, function()
                         local FM3 = package.loaded["apps/filemanager/filemanager"]
@@ -2291,6 +2293,10 @@ local function _scanFMPlugins()
         end
         ::cont::
     end
+    local ok_fork_actions, ForkPluginActions = pcall(require, "fork/plugin_actions")
+    if ok_fork_actions and ForkPluginActions then
+        ForkPluginActions.appendAvailable(results, fm)
+    end
     table.sort(results, function(a, b) return a.title < b.title end)
     return results
 end
@@ -3062,6 +3068,15 @@ function QA.executeCustomQA(action_id, fm, show_unavailable_fn)
         QA.showQAFolderDialog(action_id, cfg.label, fm, show_unavailable_fn)
 
     elseif cfg.dispatcher_action and cfg.dispatcher_action ~= "" then
+        local ok_hooks, ForkHooks = pcall(require, "fork/hooks")
+        if ok_hooks and ForkHooks then
+            local handled, hook_err = ForkHooks.dispatchFileManagerEvent(fm, cfg.dispatcher_action)
+            if handled then return end
+            if hook_err then
+                _unavail(string.format(_("Plugin action error: %s"), tostring(hook_err)))
+                return
+            end
+        end
         local ok_disp, Dispatcher = pcall(require, "dispatcher")
         if ok_disp and Dispatcher then
             local ok, err = pcall(function()
@@ -3078,8 +3093,14 @@ function QA.executeCustomQA(action_id, fm, show_unavailable_fn)
     elseif cfg.plugin_key and cfg.plugin_method and cfg.plugin_key ~= "" then
         local live_fm = package.loaded["apps/filemanager/filemanager"]
         live_fm = live_fm and live_fm.instance
-        local effective_fm = (live_fm and live_fm[cfg.plugin_key]) and live_fm or fm
+        local effective_fm = live_fm or fm
         local plugin_inst = effective_fm and effective_fm[cfg.plugin_key]
+        local ok_fork_actions, ForkPluginActions = pcall(require, "fork/plugin_actions")
+        if ok_fork_actions and ForkPluginActions then
+            plugin_inst = ForkPluginActions.findPlugin(effective_fm, cfg.plugin_key)
+                or ForkPluginActions.findPlugin(fm, cfg.plugin_key)
+                or plugin_inst
+        end
 
         local method = cfg.plugin_method
         if plugin_inst and not plugin_inst[method] and method == "_sui_launch" then
@@ -3094,8 +3115,14 @@ function QA.executeCustomQA(action_id, fm, show_unavailable_fn)
             end
         end
 
-        if plugin_inst and type(plugin_inst[method]) == "function" then
-            local ok, err = pcall(function() plugin_inst[method](plugin_inst) end)
+        local handler = plugin_inst and plugin_inst[method]
+        local callable = type(handler) == "function"
+        if not callable and ok_fork_actions and ForkPluginActions
+                and type(ForkPluginActions.isCallable) == "function" then
+            callable = ForkPluginActions.isCallable(handler)
+        end
+        if plugin_inst and callable then
+            local ok, err = pcall(function() handler(plugin_inst) end)
             if not ok then _unavail(string.format(_("Plugin error: %s"), tostring(err))) end
         else
             _unavail(string.format(_("Plugin not available: %s"), cfg.plugin_key))

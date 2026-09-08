@@ -42,7 +42,15 @@ local _BM_SLOT = {
     tags   = "sui_browse_tags",
 }
 
+-- Virtual browse modes such as all_books intentionally reuse the normal
+-- folder icon. Guard every style lookup so an unknown mode never indexes a
+-- nil slot or default icon.
+local function _browseIconMode(mode)
+    return _BM_SLOT[mode] and mode or "normal"
+end
+
 local M = {}
+M.getBrowseIconMode = _browseIconMode
 
 
 local _BM_cache  -- nil = not yet tried; false = unavailable; table = module
@@ -981,15 +989,16 @@ function M.apply(fm_self)
                         local function _navigate(dlg, mode)
                             UIManager:close(dlg)
                             BM.navigateTo(fm_self, mode)
+                            local icon_mode = _browseIconMode(mode)
                             local _ss = SUIStyle()
-                            if not (_ss and _ss.applyIconToBtn(_BM_SLOT[mode], browse_btn)) then
+                            if not (_ss and _ss.applyIconToBtn(_BM_SLOT[icon_mode], browse_btn)) then
                                 if _ss and _ss.restoreDefaultIcon then
-                                    _ss.restoreDefaultIcon(browse_btn, nil, _BROWSE_ICONS_DEFAULT[mode] or _BROWSE_ICONS_DEFAULT.normal)
+                                    _ss.restoreDefaultIcon(browse_btn, nil, _BROWSE_ICONS_DEFAULT[icon_mode])
                                 elseif browse_btn.image then
-                                    browse_btn.image.file = _BROWSE_ICONS_DEFAULT[mode] or _BROWSE_ICONS_DEFAULT.normal
+                                    browse_btn.image.file = _BROWSE_ICONS_DEFAULT[icon_mode]
                                     _reloadImage(browse_btn.image)
                                 elseif browse_btn.label_widget then
-                                    browse_btn.label_widget.file = _BROWSE_ICONS_DEFAULT[mode] or _BROWSE_ICONS_DEFAULT.normal
+                                    browse_btn.label_widget.file = _BROWSE_ICONS_DEFAULT[icon_mode]
                                     _reloadImage(browse_btn.label_widget)
                                 end
                             end
@@ -1001,6 +1010,7 @@ function M.apply(fm_self)
                             title_align = "center",
                             buttons = {
                                 {{ text = _check("normal") .. _("Default"),   callback = function() _navigate(dlg, "normal") end }},
+                                {{ text = _check("all_books") .. _("By Books"), callback = function() _navigate(dlg, "all_books") end }},
                                 {{ text = _check("author") .. _("By author"), callback = function() _navigate(dlg, "author") end }},
                                 {{ text = _check("series") .. _("By series"), callback = function() _navigate(dlg, "series") end }},
                                 {{ text = _check("tags")   .. _("By tags"),   callback = function() _navigate(dlg, "tags")   end }},
@@ -1012,12 +1022,13 @@ function M.apply(fm_self)
                 }
 
                 _resizeAndStrip(browse_btn, iw)
+                local icon_mode0 = _browseIconMode(mode0)
                 local _ss = SUIStyle()
-                if not (_ss and _ss.applyIconToBtn(_BM_SLOT[mode0], browse_btn)) then
+                if not (_ss and _ss.applyIconToBtn(_BM_SLOT[icon_mode0], browse_btn)) then
                     if _ss and _ss.restoreDefaultIcon then
-                        _ss.restoreDefaultIcon(browse_btn, nil, _BROWSE_ICONS_DEFAULT[mode0] or _BROWSE_ICONS_DEFAULT.normal)
+                        _ss.restoreDefaultIcon(browse_btn, nil, _BROWSE_ICONS_DEFAULT[icon_mode0])
                     elseif browse_btn.image then
-                        browse_btn.image.file = _BROWSE_ICONS_DEFAULT[mode0] or _BROWSE_ICONS_DEFAULT.normal
+                        browse_btn.image.file = _BROWSE_ICONS_DEFAULT[icon_mode0]
                         _reloadImage(browse_btn.image)
                     end
                 end
@@ -1048,18 +1059,19 @@ function M.apply(fm_self)
                 if fc_b and fc_b._simpleui_gen_listeners then
                     fc_b._simpleui_gen_listeners[#fc_b._simpleui_gen_listeners + 1] = function(fc_self)
                         -- Improvement #4: use cached _BrowseMeta().
-                        local BM2 = _BrowseMeta()
-                        if BM2 and browse_btn then
-                            local mode2 = BM2.getCurrentMode(fc_self)
-                            local _ss2 = SUIStyle()
-                            if not (_ss2 and _ss2.applyIconToBtn(_BM_SLOT[mode2], browse_btn)) then
+                            local BM2 = _BrowseMeta()
+                            if BM2 and browse_btn then
+                                local mode2 = BM2.getCurrentMode(fc_self)
+                                local icon_mode2 = _browseIconMode(mode2)
+                                local _ss2 = SUIStyle()
+                            if not (_ss2 and _ss2.applyIconToBtn(_BM_SLOT[icon_mode2], browse_btn)) then
                                 if _ss2 and _ss2.restoreDefaultIcon then
-                                    _ss2.restoreDefaultIcon(browse_btn, nil, _BROWSE_ICONS_DEFAULT[mode2] or _BROWSE_ICONS_DEFAULT.normal)
+                                    _ss2.restoreDefaultIcon(browse_btn, nil, _BROWSE_ICONS_DEFAULT[icon_mode2])
                                 elseif browse_btn.image then
-                                    browse_btn.image.file = _BROWSE_ICONS_DEFAULT[mode2] or _BROWSE_ICONS_DEFAULT.normal
+                                    browse_btn.image.file = _BROWSE_ICONS_DEFAULT[icon_mode2]
                                     _reloadImage(browse_btn.image)
                                 elseif browse_btn.label_widget then
-                                    browse_btn.label_widget.file = _BROWSE_ICONS_DEFAULT[mode2] or _BROWSE_ICONS_DEFAULT.normal
+                                    browse_btn.label_widget.file = _BROWSE_ICONS_DEFAULT[icon_mode2]
                                     _reloadImage(browse_btn.label_widget)
                                 end
                             end
@@ -1520,15 +1532,16 @@ function M.refreshBrowseIcons(fm)
         mode = BM.getCurrentMode(fm.file_chooser) or "normal"
     end
     
+    local icon_mode = _browseIconMode(mode)
     local _ss = SUIStyle()
-    if not (_ss and _ss.applyIconToBtn(_BM_SLOT[mode], browse_btn)) then
+    if not (_ss and _ss.applyIconToBtn(_BM_SLOT[icon_mode], browse_btn)) then
         if _ss and _ss.restoreDefaultIcon then
-            _ss.restoreDefaultIcon(browse_btn, nil, _BROWSE_ICONS_DEFAULT[mode] or _BROWSE_ICONS_DEFAULT.normal)
+            _ss.restoreDefaultIcon(browse_btn, nil, _BROWSE_ICONS_DEFAULT[icon_mode])
         elseif browse_btn.image then
-            browse_btn.image.file = _BROWSE_ICONS_DEFAULT[mode] or _BROWSE_ICONS_DEFAULT.normal
+            browse_btn.image.file = _BROWSE_ICONS_DEFAULT[icon_mode]
             _reloadImage(browse_btn.image)
         elseif browse_btn.label_widget then
-            browse_btn.label_widget.file = _BROWSE_ICONS_DEFAULT[mode] or _BROWSE_ICONS_DEFAULT.normal
+            browse_btn.label_widget.file = _BROWSE_ICONS_DEFAULT[icon_mode]
             _reloadImage(browse_btn.label_widget)
         end
     end

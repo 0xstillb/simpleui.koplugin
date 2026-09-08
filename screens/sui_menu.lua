@@ -2851,6 +2851,7 @@ SimpleUIPlugin.addToMainMenu = function(self, menu_items)
                     end
                 end,
             },
+            require("fork/library_router").makeMenuItem(),
             -- ── Group by Book Series ──────────────────────────────────────────
             {
                 text           = _("Group by Book Series"),

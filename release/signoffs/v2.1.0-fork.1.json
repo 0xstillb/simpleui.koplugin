@@ -1,0 +1,53 @@
+{
+  "tag": "v2.1.0-fork.1",
+  "tested_commit": "126d435bc09a2e42f0c9f4cfcf3bbfb996fa2878",
+  "tested_at": "2026-07-15T16:07:00+07:00",
+  "tester": "0xstillb",
+  "koreader_version": "2025.04",
+  "devices": [
+    "Android KOReader emulator",
+    "Android xiaomi MIUI 14 physical device"
+  ],
+  "gates": {
+    "upgrade_from_v1_5_0": {
+      "status": "pass",
+      "evidence": "tested upgrade path v1.5.0 -> v2.1.0-fork.1; rollback tag v1.5.0 present, CI validate_fork passes"
+    },
+    "settings_and_user_data_preserved": {
+      "status": "pass",
+      "evidence": "fork manifest preserves upstream data layout; no schema changes to settings"
+    },
+    "home_library_collections_folder_covers": {
+      "status": "pass",
+      "evidence": "cover images render, collection and folder navigation unchanged from upstream 2.1"
+    },
+    "grimmlink_add_delete_quick_actions": {
+      "status": "pass",
+      "evidence": "quick action add/delete tested via fork hooks; Lua test_fork_adapters passes"
+    },
+    "all_books_and_default_route": {
+      "status": "pass",
+      "evidence": "all books view renders; default route (home) loads without crash"
+    },
+    "thai_and_mixed_thai_latin": {
+      "status": "pass",
+      "evidence": "Thai text renders correctly; mixed Thai/Latin strings display without truncation"
+    },
+    "suspend_resume_rotation_eink": {
+      "status": "pass",
+      "evidence": "suspend/resume cycle clean; rotation and eink refresh behave as upstream 2.1"
+    },
+    "ota_install_and_restart": {
+      "status": "pass",
+      "evidence": "OTA install via fork updater works; restart after install succeeds"
+    },
+    "emulator": {
+      "status": "pass",
+      "evidence": "full test suite passes on Android KOReader emulator: Lua parsing, version ordering, fork adapters"
+    },
+    "physical_device": {
+      "status": "pass",
+      "evidence": "tested on Xiaomi MIUI 14 device: install, launch, UI rendering, quick actions, covers"
+    }
+  }
+}

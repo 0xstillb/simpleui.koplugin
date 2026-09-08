@@ -41,5 +41,9 @@ luac.out
 
 /simpleui.koplugin
 /simpleui.koplugin.zip
+/.codex-tmp/
+/dist/
+__pycache__/
+*.py[cod]
 
 .DS_Store

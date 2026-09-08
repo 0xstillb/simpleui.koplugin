@@ -1,0 +1,55 @@
+name: Fork CI
+
+on:
+  push:
+    branches: [main, "sync/**", "codex/**"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install validators
+        run: sudo apt-get update && sudo apt-get install -y gettext lua5.4 rsync
+      - name: Fetch upstream tag for validation
+        shell: bash
+        run: |
+          tag=$(python3 -c "import json; print(json.load(open('fork/manifest.json'))['upstream_tag'])")
+          url=$(python3 -c "import json; print(json.load(open('fork/manifest.json'))['upstream_url'])")
+          git fetch --no-tags "$url" "refs/tags/$tag:refs/tags/$tag"
+      - name: Validate fork contract
+        run: python3 scripts/validate_fork.py
+      - name: Parse Lua and test version ordering
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            luac5.4 -p "$file"
+          done < <(find . -type f -name '*.lua' -not -path './.git/*' -print0)
+          lua5.4 scripts/test_version.lua
+          lua5.4 scripts/test_fork_adapters.lua
+      - name: Validate locales and deterministic POT
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_locales.py
+          python3 scripts/extract_strings.py
+          git diff --exit-code -- locale/simpleui.pot
+      - name: Build and validate ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/simpleui.koplugin
+          rsync -a ./ dist/simpleui.koplugin/ \
+            --exclude .git --exclude .github --exclude scripts --exclude release --exclude dist \
+            --exclude '*.zip' --exclude 'icons/custom/***' \
+            --exclude 'desktop_modules/custom_quotes/***'
+          (cd dist && python3 -m zipfile -c ../simpleui.koplugin.zip simpleui.koplugin)
+          python3 scripts/validate_fork.py --zip simpleui.koplugin.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simpleui-koplugin-${{ github.sha }}
+          path: simpleui.koplugin.zip

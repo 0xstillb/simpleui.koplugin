@@ -19,6 +19,8 @@ local Topbar       = require("screens/sui_topbar")
 local QSBar        = require("screens/sui_quicksettings_bar")
 local Patches      = require("infra/sui_patches")
 local SUISettings  = require("infra/sui_store")
+local ForkHooks    = require("fork/hooks")
+local ForkUpgrade  = require("fork/upgrade")
 
 -- ---------------------------------------------------------------------------
 -- ReaderStatistics class-table accessor
@@ -935,6 +937,7 @@ function SimpleUIPlugin:init()
         -- onShow → ScreenEngine.show() → Onboarding.show() chain handles
         -- everything — no additional scheduling needed here.
         -- -------------------------------------------------------------------
+        ForkUpgrade.preserveExistingInstall()
         local _sui_first_run = not SUISettings:get("simpleui_onboarding_done")
         if _sui_first_run then
             G_reader_settings:saveSetting("start_with", "homescreen_simpleui")
@@ -944,6 +947,7 @@ function SimpleUIPlugin:init()
             Patches.installAll(self)
             
             pcall(function() QSBar.install() end)
+            pcall(function() ForkHooks.init(self) end)
             -- Register the TBR button in the Library hold dialog (single book).
             -- addFileDialogButtons is the official KOReader API for this.
             -- The multi-selection button is injected via patchGetPlusDialogButtons
@@ -1229,6 +1233,9 @@ local _PLUGIN_MODULES = {
     "features/library/sui_metadata_providers",
     "infra/sui_store", "features/sui_presets", "features/sui_style",
     "screens/sui_settings_window",
+    "fork/hooks", "fork/library_sync", "fork/library_router",
+    "fork/cover_style", "fork/font", "fork/version", "fork/upgrade",
+    "fork/plugin_actions", "fork/recent_layout", "fork/clock_style",
     "screens/sui_quicksettings_bar",
     "modules/moduleregistry",
     "modules/module_books_shared",
@@ -1424,6 +1431,7 @@ function SimpleUIPlugin:onCloseWidget()
 end
 
 function SimpleUIPlugin:onTeardown()
+    pcall(function() ForkHooks.teardown(self) end)
     -- Flush the plugin settings store so any in-memory writes are persisted
     -- before the plugin is unloaded or KOReader exits.
     SUISettings:flush()
@@ -1594,6 +1602,10 @@ function SimpleUIPlugin:onScreenResize()
         self:_refreshCurrentView()
     end)
 end
+
+function SimpleUIPlugin:onGrimmLinkShelfSyncComplete(data)
+    ForkHooks.onGrimmLinkShelfSyncComplete(self, data)
+end
 function SimpleUIPlugin:onNetworkConnected()
     if self._simpleui_suspended then return end
     local RUI = package.loaded["apps/reader/readerui"]
@@ -1629,6 +1641,7 @@ end
 
 function SimpleUIPlugin:onSuspend()
     self._simpleui_suspended = true
+    ForkHooks.onSuspend(self)
     -- Snapshot whether the reader was open at the moment of suspend.
     -- We cannot rely on RUI.instance being intact by the time onResume fires
     -- (e.g. autosuspend can race with a reader teardown on some Kobo builds),
@@ -1651,6 +1664,7 @@ end
 
 function SimpleUIPlugin:onResume()
     self._simpleui_suspended = false
+    ForkHooks.onResume(self)
     if SUISettings:nilOrTrue("simpleui_topbar_enabled") then
         -- Small delay to let the wakeup transition finish before refreshing
         -- the topbar. Avoids a race with ScreenWidget:onResume() and
