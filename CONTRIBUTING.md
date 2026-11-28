@@ -78,6 +78,8 @@ Open the existing `.po` file for your language, correct or complete the `msgstr`
 
 ## Contributing code
 
+By submitting a contribution you agree that it is licensed under the project's license, GPL-3.0-or-later (see [LICENSE](LICENSE)).
+
 ### Setup
 
 SimpleUI is a standard KOReader plugin written in Lua. No build system or compilation step is required. The plugin runs directly from the source files.
@@ -149,6 +151,46 @@ msgmerge --update locale/<lang>.po locale/simpleui.pot
 - If a string is shown to the user, it must be wrapped in `_()`
 - Add a short comment when the reason for a decision is not obvious from the code
 - All settings keys written to `G_reader_settings` must use either the `simpleui_` or `navbar_` prefix — never bare unprefixed keys
+- Settings rows keep a static label; the current choice is shown only as the right-side value (`value_func`, plus `mandatory_func` for the native menu) — never concatenated into the label (`"Sort: Title"`). Use `Config.makeRadioSubmenuItem` for N-way choices (`Config.appendRadioItems` when the radio entries belong in an existing list); the convention is described in `engines/sui_window.lua`
+
+### Patching KOReader classes
+
+KOReader creates a plugin instance for each host UI (file manager and reader)
+and recreates them whenever a book is opened or closed. Each instance runs
+`Patches.installAll` and later `Patches.teardownAll`, in an order the plugin
+does not control. Patches must be safe against repeated installs and
+out-of-order teardowns, otherwise wrappers stack up and their effect grows
+with every book opened (for example, layout insets applied once per wrapper).
+
+Use the shared hook helpers in `infra/sui_patches.lua`:
+
+| Helper | Purpose |
+|---|---|
+| `_acquireHooks(target, key, owner)` | Registers the plugin as a user. Returns a state to fill when hooks must be installed, `nil` when they already exist. |
+| `_addHook(state, target, key, wrapped)` | Replaces `target[key]` and records the original. Returns the original. |
+| `_trackHooks(state, entries)` | Records functions already assigned in place, as `{ target, key, orig }`. |
+| `_releaseHooks(target, key, owner)` | Unregisters the plugin and restores the originals once no user is left. |
+
+Rules:
+
+1. Never assign to a class function without `_acquireHooks`. A plain
+   `Class.fn = function ... end` runs once per instance.
+2. Store hook state on the patched class, not on the plugin instance or in a
+   module local; instances and modules are recreated, classes are not.
+3. Release in `teardownAll` in the reverse order of installation. A wrapper is
+   restored only while it is still the outermost one.
+4. Inside wrappers, resolve the plugin through `_live_plugin`; the instance
+   captured at install time may be stale.
+5. Wrappers that change a temporary field must restore it, including on error
+   (`pcall`, then restore, then re-raise).
+6. Do not clear a shared guard flag from an instance that did not set it.
+
+Checklist before merging a patch:
+
+- Open and close a book several times: layout, margins and widgets must stay
+  identical between cycles.
+- Disable and re-enable the plugin: no wrapper may remain after disabling.
+- Rotate the screen with the file manager and with the homescreen on top.
 
 ### User data directories
 
@@ -169,7 +211,7 @@ If you are adding a new feature that requires user-supplied files, always resolv
 
 Run `make build` from inside the plugin folder. This produces `simpleui.koplugin.zip` in the parent directory.
 
-The Makefile automatically excludes development-only files (README, LICENSE, Makefile itself, `.git`, etc.) and the contents of the user data directories (`icons/custom/` and `desktop_modules/custom_quotes/`) so that user files on a device are never overwritten by an update.
+The Makefile automatically excludes development-only files (README, Makefile itself, `.git`, etc.) and the contents of the user data directories (`icons/custom/` and `desktop_modules/custom_quotes/`) so that user files on a device are never overwritten by an update.
 
 ### File structure
 
@@ -186,7 +228,17 @@ simpleui.koplugin/
 ├── sui_i18n.lua              — translation loader
 ├── sui_quickactions.lua      — custom quick-action CRUD and icon picker
 ├── sui_titlebar.lua          — custom title bar
-├── sui_browsemeta.lua        — folder covers and browse metadata
+├── features/library/
+│   ├── sui_foldercovers.lua    — folder cover settings + MosaicMenuItem/ListMenuItem paint patch
+│   ├── sui_library_browse.lua  — virtual author/series/tags browser
+│   ├── sui_series_grouping.lua — inline series grouping inside real folders
+│   ├── sui_cover_widgets.lua   — pure cover/badge rendering (no settings, no patches)
+│   ├── sui_filter_state.lua    — composable filter trail (author/series/tags)
+│   ├── sui_virtual_path.lua    — virtual browse-path encode/decode
+│   ├── sui_metadata_source.lua — SQL + Calibre metadata query layer (cached)
+│   ├── sui_cover_overrides.lua — user-picked cover storage (shared)
+│   ├── sui_group_actions.lua   — shared cover-picker / create-collection dialogs
+│   └── sui_cover_finder.lua    — on-disk folder cover discovery
 ├── sui_updater.lua           — OTA update checker and installer
 ├── desktop_modules/
 │   ├── moduleregistry.lua    — module registry and ordering
@@ -196,7 +248,7 @@ simpleui.koplugin/
 │   ├── module_collections.lua — Collections module
 │   ├── module_tbr.lua        — To Be Read module
 │   ├── module_reading_goals.lua — Reading Goals module
-│   ├── module_reading_stats.lua — Reading Stats module
+│   ├── reading_stats/ — Reading Stats module: module_reading_stats.lua, catalog.lua, width_sheet.lua
 │   ├── module_quick_actions.lua — Quick Actions module
 │   ├── module_quote.lua      — Quote of the Day module
 │   ├── module_clock.lua      — Clock module

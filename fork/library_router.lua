@@ -3,8 +3,8 @@
 local Device      = require("device")
 local logger      = require("logger")
 local lfs         = require("libs/libkoreader-lfs")
-local SUISettings = require("sui_store")
-local _           = require("sui_i18n").translate
+local SUISettings = require("infra/sui_store")
+local _           = require("infra/sui_i18n").translate
 
 local M = {}
 
@@ -36,15 +36,10 @@ local function _normalize(mode)
     return VALID_MODES[mode] and mode or nil
 end
 
-local function _stripVirtualPath(path)
-    if not path then return nil end
-    local marker = path:find("/\u{E257}", 1, true)
-    return marker and path:sub(1, marker - 1) or path
-end
-
 local function _baseDir(fm)
     local fc = fm and fm.file_chooser
-    local current = fc and _stripVirtualPath(fc.path)
+    local VirtualPath = require("features/library/sui_virtual_path")
+    local current = fc and fc.path and VirtualPath.getBaseDir(fc.path)
     if current and lfs.attributes(current, "mode") == "directory" then
         SUISettings:saveSetting("simpleui_last_library_real_path", current)
         return current
@@ -64,11 +59,11 @@ local function _resolveMode(requested)
         or "library_root"
     if mode ~= "last_used" then return mode end
 
-    local ok, BM = pcall(require, "sui_browsemeta")
+    local last = _normalize(SUISettings:readSetting("simpleui_last_library_mode"))
+    if last and last ~= "last_used" then return last end
+    local ok, BM = pcall(require, "features/library/sui_library_browse")
     local saved = ok and BM and BM.getSavedMode and BM.getSavedMode() or nil
-    return _normalize(saved)
-        or _normalize(SUISettings:readSetting("simpleui_last_library_mode"))
-        or "library_root"
+    return VALID_MODES[saved] and saved ~= "last_used" and saved or "library_root"
 end
 
 function M.navigate(ctx, requested)
@@ -76,11 +71,10 @@ function M.navigate(ctx, requested)
     local mode = _resolveMode(requested)
     if mode == "folder" then
         SUISettings:saveSetting("simpleui_last_library_mode", "folder")
-        return false -- let upstream's native _goHome() handle this path
+        return false, true
     end
-
     if mode == "home_screen" then
-        local ok, QA = pcall(require, "sui_quickactions")
+        local ok, QA = pcall(require, "features/sui_quickactions")
         if ok and QA then
             QA.execute("homescreen", ctx)
             SUISettings:saveSetting("simpleui_last_library_mode", "home_screen")
@@ -89,7 +83,7 @@ function M.navigate(ctx, requested)
         return false
     end
 
-    local ok, BM = pcall(require, "sui_browsemeta")
+    local ok, BM = pcall(require, "features/library/sui_library_browse")
     if not (ok and BM and BM.isEnabled and BM.isEnabled() and BM.navigateTo) then
         return false
     end
@@ -97,8 +91,19 @@ function M.navigate(ctx, requested)
     local FM = package.loaded["apps/filemanager/filemanager"]
     local fm = (FM and FM.instance) or ctx.fm
     if not (fm and fm.file_chooser) then return false end
-    local nav_ok, result = pcall(BM.navigateTo, fm, mode, _baseDir(fm))
+    local base = _baseDir(fm)
+    local was_pending = fm._sui_show_folder_pending
+    fm._sui_show_folder_pending = true
+    local nav_ok, result
+    if mode == "all_books" then
+        local LibraryScan = require("engines/sui_library_scan")
+        nav_ok, result = pcall(BM.navigateToFlat, fm, LibraryScan.resolveHomeDir(), { entry = true })
+    else
+        nav_ok, result = pcall(BM.navigateTo, fm, mode, base)
+    end
+    fm._sui_show_folder_pending = was_pending
     if nav_ok and result ~= false then
+        if mode == "all_books" then BM.setSavedMode("normal") end
         SUISettings:saveSetting("simpleui_last_library_mode", mode)
         return true
     end

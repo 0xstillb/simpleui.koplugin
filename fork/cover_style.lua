@@ -5,7 +5,7 @@ local FrameContainer = require("ui/widget/container/framecontainer")
 local Geom           = require("ui/geometry")
 local OverlapGroup   = require("ui/widget/overlapgroup")
 local Screen         = require("device").screen
-local SUISettings    = require("sui_store")
+local SUISettings    = require("infra/sui_store")
 local VerticalSpan   = require("ui/widget/verticalspan")
 
 local M = {}

@@ -3,7 +3,7 @@
 local DataStorage = require("datastorage")
 local logger      = require("logger")
 local lfs         = require("libs/libkoreader-lfs")
-local SUISettings = require("sui_store")
+local SUISettings = require("infra/sui_store")
 local UIManager   = require("ui/uimanager")
 
 local M = {}
@@ -17,7 +17,7 @@ local function _dbPath()
 end
 
 local function _refreshHomescreen()
-    local HS = package.loaded["sui_homescreen"]
+    local HS = package.loaded["screens/sui_homescreen"]
     if not HS then return end
     HS._cached_books_state = nil
     if HS._instance then
@@ -35,18 +35,23 @@ local function _refreshVisibleLibrary(download_dir)
     if not fc or not fc.path then return end
 
     local should_refresh = fc.path == _homeDir() or fc.path == download_dir
-    local BM = package.loaded["sui_browsemeta"]
+    local BM = package.loaded["features/library/sui_library_browse"]
     if BM and BM.getPathLevel and BM.getPathLevel(fc.path) then
         should_refresh = true
     end
-    local HS = package.loaded["sui_homescreen"]
-    if should_refresh and not (HS and HS._instance) then
+    local HS = package.loaded["screens/sui_homescreen"]
+    if should_refresh and not (HS and HS._instance and not HS._instance._parked) then
         pcall(function() fc:refreshPath() end)
     end
 end
 
 local function _invalidateBrowseMeta()
-    local BM = package.loaded["sui_browsemeta"]
+    local Scan = package.loaded["engines/sui_library_scan"]
+    if Scan then
+        Scan.invalidate()
+        Scan.invalidateTextMeta()
+    end
+    local BM = package.loaded["features/library/sui_library_browse"]
     if BM and BM.reset then pcall(BM.reset) end
 end
 
@@ -63,23 +68,33 @@ end
 
 local function _schedulePoll(plugin)
     if plugin._fork_lib_watch_timer or plugin._simpleui_suspended then return end
-    plugin._fork_lib_watch_timer = UIManager:scheduleIn(_interval(), function()
+    local function poll()
         plugin._fork_lib_watch_timer = nil
-        if plugin._simpleui_suspended then return end
+        if plugin._simpleui_suspended or not SUISettings:nilOrTrue("simpleui_lib_auto_refresh") then return end
 
         local RUI = package.loaded["apps/reader/readerui"]
         if not (RUI and RUI.instance) then M.checkNow(plugin) end
         _schedulePoll(plugin)
-    end)
+    end
+    plugin._fork_lib_watch_timer = poll
+    UIManager:scheduleIn(_interval(), poll)
+end
+
+local function _scheduleStart(plugin, delay, check)
+    if plugin._fork_lib_start_timer or plugin._fork_lib_watch_timer then return end
+    local function start()
+        plugin._fork_lib_start_timer = nil
+        if check then M.checkNow(plugin) end
+        _schedulePoll(plugin)
+    end
+    plugin._fork_lib_start_timer = start
+    UIManager:scheduleIn(delay, start)
 end
 
 function M.init(plugin)
     if not plugin or not SUISettings:nilOrTrue("simpleui_lib_auto_refresh") then return end
     _updateBaselines(plugin)
-    plugin._fork_lib_start_timer = UIManager:scheduleIn(4, function()
-        plugin._fork_lib_start_timer = nil
-        _schedulePoll(plugin)
-    end)
+    _scheduleStart(plugin, 4, false)
 end
 
 function M.stop(plugin)
@@ -92,12 +107,13 @@ function M.stop(plugin)
         UIManager:unschedule(plugin._fork_lib_watch_timer)
         plugin._fork_lib_watch_timer = nil
     end
-    plugin._fork_lib_watch_mtime = nil
-    plugin._fork_lib_db_mtime = nil
 end
 
 function M.teardown(plugin)
     M.stop(plugin)
+    if not plugin then return end
+    plugin._fork_lib_watch_mtime = nil
+    plugin._fork_lib_db_mtime = nil
 end
 
 function M.checkNow(plugin)
@@ -109,6 +125,7 @@ function M.checkNow(plugin)
             and home_mtime ~= plugin._fork_lib_watch_mtime then
         plugin._fork_lib_watch_mtime = home_mtime
         logger.dbg("simpleui fork: library directory changed")
+        _invalidateBrowseMeta()
         _refreshVisibleLibrary(nil)
         _refreshHomescreen()
     elseif home_mtime then
@@ -133,11 +150,7 @@ end
 
 function M.onResume(plugin)
     if not plugin or not SUISettings:nilOrTrue("simpleui_lib_auto_refresh") then return end
-    plugin._fork_lib_start_timer = UIManager:scheduleIn(1, function()
-        plugin._fork_lib_start_timer = nil
-        M.checkNow(plugin)
-        _schedulePoll(plugin)
-    end)
+    _scheduleStart(plugin, 1, true)
 end
 
 function M.onGrimmLinkShelfSyncComplete(plugin, data)

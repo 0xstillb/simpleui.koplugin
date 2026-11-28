@@ -1,7 +1,7 @@
 -- Upgrade compatibility guards for private-fork releases.
 
 local logger      = require("logger")
-local SUISettings = require("sui_store")
+local SUISettings = require("infra/sui_store")
 
 local M = {}
 
@@ -21,7 +21,8 @@ function M.preserveExistingInstall()
         "simpleui_defaults_v1",
     }
     for _, key in ipairs(markers) do
-        if SUISettings:get(key) ~= nil then
+        if SUISettings:get(key) ~= nil
+                or (G_reader_settings and G_reader_settings:readSetting(key) ~= nil) then
             SUISettings:set("simpleui_onboarding_done", true)
             logger.info("simpleui fork: existing install detected; onboarding skipped")
             return true

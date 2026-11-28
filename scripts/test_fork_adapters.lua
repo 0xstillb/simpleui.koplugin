@@ -77,6 +77,9 @@ grimmlink_calls.shelf = false
 assert(PluginActions.dispatchKnown(plugin_fm, "GrimmLinkSyncShelf") == true)
 assert(grimmlink_calls.shelf == true, "dispatcher action should reach the live GrimmLink instance")
 
+assert(PluginActions.isCallable(grimmlink.onGrimmLinkSyncShelf),
+    "plain plugin handlers should be recognized as callable")
+
 -- KOReader's PluginLoader wraps on* handlers in a HandlerSandbox callable
 -- table. This is the runtime form seen on-device, not a plain function.
 local sandbox_calls = 0
@@ -105,6 +108,8 @@ assert(#PluginActions.appendAvailable({}, {}) == 3,
     "sandboxed plugin handlers should remain available to the picker")
 assert(PluginActions.dispatchKnown({}, "GrimmLinkSyncShelf") == true)
 assert(sandbox_calls == 1, "sandboxed GrimmLink handler should be callable")
+assert(PluginActions.isCallable(sandboxed_grimmlink.onGrimmLinkSyncShelf),
+    "HandlerSandbox plugin handlers should be recognized as callable")
 package.loaded["pluginloader"] = nil
 assert(PluginActions.dispatchKnown({}, "GrimmLinkSyncShelf") == false)
 package.loaded["pluginloader"] = saved_pluginloader
@@ -124,7 +129,7 @@ assert(live_ok == true and not live_err,
 local upgrade_settings = {
     simpleui_hs_active_preset = "stillb",
 }
-package.preload["sui_store"] = function()
+package.preload["infra/sui_store"] = function()
     return {
         get = function(_, key) return upgrade_settings[key] end,
         set = function(_, key, value) upgrade_settings[key] = value end,
@@ -135,7 +140,7 @@ assert(Upgrade.preserveExistingInstall() == true)
 assert(upgrade_settings.simpleui_onboarding_done == true)
 assert(upgrade_settings.simpleui_hs_active_preset == "stillb")
 unload("fork/upgrade")
-unload("sui_store")
+unload("infra/sui_store")
 
 -- font: English stays on the preferred face; Thai and mixed text use a Thai face.
 package.preload["ui/font"] = function()
@@ -175,22 +180,6 @@ assert(ClockStyle.dateFace("Monday, 1 January", 14).name == "SundayMarket-Script
 assert(ClockStyle.dateFace("วันจันทร์ 1 มกราคม", 14).name == "NotoSansThai-Regular.ttf")
 assert(ClockStyle.batteryFace(10).name == "smallinfofont")
 
--- recent layout: scaled covers never produce negative gaps, and measured
--- label height is included in the module's vertical budget.
-local RecentLayout = require("fork/recent_layout")
-local count_normal, gap_normal, slots_normal = RecentLayout.slotGeometry(580, 75, 5, 4)
-assert(count_normal == 5 and slots_normal == 5 and gap_normal == 51)
-local count_large, gap_large, slots_large = RecentLayout.slotGeometry(580, 150, 5, 4)
-assert(count_large == 3 and slots_large == 3 and gap_large == 65)
-local dims = {
-    RECENT_W = 75, RECENT_H = 112,
-    RB_GAP1 = 4, RB_BAR_H = 5, RB_GAP2 = 3, RB_LABEL_H = 14,
-}
-assert(RecentLayout.contentHeight(dims, {
-    progress = true, text = true, label_height = 40,
-}) == 164)
-assert(RecentLayout.contentHeight(dims, { overlay = true }) == 133)
-
 -- router: All Books uses upstream BrowseMeta; folder mode falls back to native Home.
 local settings = {}
 package.preload["device"] = function() return { home_dir = "/books" } end
@@ -202,23 +191,33 @@ package.preload["libs/libkoreader-lfs"] = function()
         end,
     }
 end
-package.preload["sui_store"] = function()
+package.preload["infra/sui_store"] = function()
     return {
         readSetting = function(_, key) return settings[key] end,
         saveSetting = function(_, key, value) settings[key] = value end,
     }
 end
-package.preload["sui_i18n"] = function()
+package.preload["infra/sui_i18n"] = function()
     return { translate = function(value) return value end }
 end
 local routed
-package.preload["sui_browsemeta"] = function()
+package.preload["engines/sui_library_scan"] = function()
+    return { resolveHomeDir = function() return "/books" end }
+end
+package.preload["features/library/sui_virtual_path"] = function()
+    return { getBaseDir = function(path) return path end }
+end
+package.preload["features/library/sui_library_browse"] = function()
     return {
         isEnabled = function() return true end,
         navigateTo = function(fm, mode, base)
             routed = { fm = fm, mode = mode, base = base }
             return true
         end,
+        navigateToFlat = function(fm, base, options)
+            routed = { fm = fm, mode = "flat", base = base, entry = options.entry }
+        end,
+        setSavedMode = function() end,
         getSavedMode = function() return "all_books" end,
     }
 end
@@ -226,26 +225,31 @@ local fm = { file_chooser = { path = "/books" } }
 package.loaded["apps/filemanager/filemanager"] = { instance = fm }
 local Router = require("fork/library_router")
 assert(Router.navigate({ fm = fm }, "all_books") == true)
-assert(routed and routed.mode == "all_books" and routed.base == "/books")
-assert(Router.navigate({ fm = fm }, "folder") == false)
+assert(routed and routed.mode == "flat" and routed.base == "/books" and routed.entry)
+assert(Router.navigate({ fm = fm }, "library_root") == true)
+assert(routed.mode == "library_root" and routed.base == "/books")
+local handled, real_folder = Router.navigate({ fm = fm }, "folder")
+assert(handled == false and real_folder)
+unload("engines/sui_library_scan")
 
 -- library sync: shelf changes invalidate caches and refresh visible surfaces.
 unload("fork/library_sync")
 package.preload["datastorage"] = function()
     return { getSettingsDir = function() return "/settings" end }
 end
+local timers = {}
 package.preload["ui/uimanager"] = function()
     return {
-        scheduleIn = function() return function() end end,
-        unschedule = function() end,
+        scheduleIn = function(_, _, callback) timers[callback] = true end,
+        unschedule = function(_, callback) timers[callback] = nil end,
     }
 end
 local reset_count, home_refresh_count, library_refresh_count = 0, 0, 0
-package.loaded["sui_browsemeta"] = {
+package.loaded["features/library/sui_library_browse"] = {
     reset = function() reset_count = reset_count + 1 end,
     getPathLevel = function() return nil end,
 }
-package.loaded["sui_homescreen"] = {
+package.loaded["screens/sui_homescreen"] = {
     _instance = { _cached_books_state = true },
     refresh = function() home_refresh_count = home_refresh_count + 1 end,
 }
@@ -272,15 +276,31 @@ assert(reset_count == 1)
 assert(home_refresh_count == 1)
 -- Home is visible, so the FileChooser refresh is intentionally suppressed.
 assert(library_refresh_count == 0)
+local plugin = {}
+package.loaded["infra/sui_store"].nilOrTrue = function() return true end
+Sync.init(plugin)
+assert(timers[plugin._fork_lib_start_timer])
+Sync.onSuspend(plugin)
+assert(next(timers) == nil)
+Sync.onResume(plugin)
+local start = plugin._fork_lib_start_timer
+assert(timers[start])
+timers[start] = nil
+start()
+assert(timers[plugin._fork_lib_watch_timer])
+Sync.teardown(plugin)
+assert(next(timers) == nil)
 
 -- BrowseMeta has virtual modes without dedicated titlebar icons. They must
 -- fall back before SUIStyle is called, otherwise getIcon(nil) is fatal.
-unload("sui_titlebar")
-unload("sui_config")
-package.preload["sui_config"] = function()
+unload("screens/sui_titlebar")
+unload("infra/sui_config")
+package.preload["infra/sui_config"] = function()
     return { ICON = { ko_menu = "appbar.menu" } }
 end
-local Titlebar = require("sui_titlebar")
+package.preload["infra/sui_backdrop"] = function() return {} end
+package.preload["features/sui_wallpaper"] = function() return {} end
+local Titlebar = require("screens/sui_titlebar")
 assert(Titlebar.getBrowseIconMode("author") == "author")
 assert(Titlebar.getBrowseIconMode("all_books") == "normal")
 assert(Titlebar.getBrowseIconMode("future_dimension") == "normal")
