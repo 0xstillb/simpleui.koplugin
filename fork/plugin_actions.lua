@@ -32,6 +32,11 @@ local function _isCallable(value)
     return mt ~= nil and type(mt.__call) == "function"
 end
 
+-- Expose the same callable check to Quick Actions that execute a saved
+-- plugin_key/plugin_method pair. KOReader's HandlerSandbox handlers are
+-- callable tables, not Lua functions.
+M.isCallable = _isCallable
+
 local function _isPlugin(candidate, key)
     local candidate_type = type(candidate)
     if candidate_type ~= "table" and candidate_type ~= "userdata" then

@@ -1,6 +1,6 @@
-# v2.1.0-fork.1
+# v3.1.1-fork.1
 
-First private-fork release rebuilt on immutable upstream SimpleUI tag `2.1` (`80c30db74d58a236f08305cde69daced24560ea1`).
+Sync with the SimpleUI release tag `3.1.1` (`758aeddee13b2c6478bac10f90ee407ea935fceb`).
 
 Private delta:
 
@@ -13,4 +13,4 @@ Private delta:
 - fork cover styling adapter;
 - fork-only updater target, metadata, validation, packaging, and release gates.
 
-BrowseMeta, cache behavior, New Books, translations, and equivalent UI behavior otherwise remain based on upstream 2.1.
+All Books uses the upstream flat Library view. Recent Books uses the upstream grid and text measurement with cover widths capped to fit the row. Home module cover shadows use the upstream style controls, and the rounded cover adapter applies to KOReader's legacy mosaic view.
